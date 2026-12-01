@@ -39,3 +39,16 @@ final class CameraQualityTests: XCTestCase {
         XCTAssertEqual(CameraControls.VideoQuality.hd1080.label, "1080p")
     }
 }
+
+final class MotionLevelTests: XCTestCase {
+    func testHowThePhoneIsHeld() {
+        XCTAssertEqual(MotionLevel.roll(gx: 0, gy: -1), 0, accuracy: 0.01, "upright")
+        XCTAssertEqual(MotionLevel.roll(gx: -1, gy: 0), -90, accuracy: 0.01, "turned left onto its side")
+        XCTAssertEqual(MotionLevel.roll(gx: 1, gy: 0), 90, accuracy: 0.01, "turned right onto its side")
+        XCTAssertEqual(MotionLevel.nearestQuadrant(-84), -90)
+        XCTAssertEqual(MotionLevel.nearestQuadrant(179), 180)
+        XCTAssertEqual(MotionLevel.nearestQuadrant(-179), 180)
+        XCTAssertEqual(MotionLevel.difference(-179, 180), 1, accuracy: 0.01)
+        XCTAssertEqual(MotionLevel.difference(3, 0), 3, accuracy: 0.01)
+    }
+}

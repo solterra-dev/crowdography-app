@@ -7,9 +7,14 @@ struct CameraScreen: View {
     @State private var showPicker = false
     @State private var showUploads = false
     @State private var startProblem: String?
-    /// Build 27: where the person tapped to focus, shown for a moment; `held` when they pressed and held.
-    @State private var focusMark: (point: CGPoint, held: Bool, id: UUID)?
+    /// Build 28 (Jeff 2026-12-01): where the camera is focusing. Nil means the middle of the picture. A tap moves it, and it
+    /// stays there until the next tap; `held` when focus and exposure are held (press and hold).
+    @State private var focusPoint: CGPoint?
+    @State private var focusHeld = false
     @State private var pinchStart: CGFloat = 1
+    @StateObject private var level = MotionLevel()
+    /// Turns the buttons upright when the phone is held sideways (build 28).
+    private var iconAngle: Double { -level.quadrant }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -19,8 +24,7 @@ struct CameraScreen: View {
                 if c.manual { return }   // manual mode: focus and exposure are set by the sliders
                 recorder.camera.focus(at: devicePoint, lock: hold)
                 c.locked = hold
-                let mark = (screenPoint, hold, UUID()); focusMark = mark
-                DispatchQueue.main.asyncAfter(deadline: .now() + (hold ? 2.5 : 1.2)) { if focusMark?.id == mark.2 { focusMark = nil } }
+                focusPoint = screenPoint; focusHeld = hold
             }, onPinch: { scale, began in
                 let c = recorder.camera.controls
                 if began { pinchStart = c.zoom }
@@ -29,20 +33,22 @@ struct CameraScreen: View {
                 recorder.camera.setZoom(z, smooth: false)
             })
             .ignoresSafeArea()
-            if let m = focusMark {
-                FocusMarkView(held: m.held).position(m.point).ignoresSafeArea().allowsHitTesting(false)
-            }
-            VStack(spacing: 10) {
+            ThirdsGrid().ignoresSafeArea()
+            LevelLine(level: level)
+            CrosshairLayer(controls: recorder.camera.controls, point: focusPoint, held: focusHeld).ignoresSafeArea()
+            VStack(spacing: 8) {
                 topBar
-                filmingIntoBar
                 Spacer()
                 if let p = startProblem { banner(p) }
                 if let p = recorder.problem { banner(p) }
                 if let n = model.notice { banner(n).onTapGesture { model.notice = nil } }
                 bottomBar
             }
-            .padding()
+            .padding(.horizontal, 12).padding(.vertical, 6)
         }
+        .onAppear { level.start() }
+        .onDisappear { level.stop() }
+        .animation(.easeInOut(duration: 0.25), value: level.quadrant)
         .task { startProblem = await model.startCamera() }   // the camera starts when this screen opens, not when the app does
         .sheet(isPresented: $showPicker) { GroupPickerSheet().environmentObject(model) }
         .onReceive(Timer.publish(every: 15, on: .main, in: .common).autoconnect()) { _ in model.checkGroupEnded() }
@@ -59,7 +65,8 @@ struct CameraScreen: View {
             }
             .disabled(recorder.isRecording)   // stop filming before leaving the camera
             .accessibilityLabel("Close the camera")
-            Spacer()
+            Spacer(minLength: 6)
+            if !recorder.isRecording { filmingIntoBar }   // build 28: in the top row, only as wide as it needs
             if recorder.isRecording, let start = recorder.pieceStartedAt {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     // Jeff 2026-11-30: the recording timer says where this footage is going.
@@ -68,6 +75,7 @@ struct CameraScreen: View {
                         .background(Color.red.opacity(0.85), in: Capsule())
                 }
             }
+            Spacer(minLength: 6)
             Button { showUploads = true } label: {
                 Label("\(queue.pendingCount)", systemImage: queue.pendingCount == 0 ? "checkmark.seal" : "arrow.up.circle")
                     .font(.subheadline.weight(.semibold))
@@ -81,46 +89,63 @@ struct CameraScreen: View {
     private var filmingIntoBar: some View {
         let inGroup = model.gatheringName != nil
         return Button { showPicker = true } label: {
-            HStack(spacing: 10) {
-                Image(systemName: inGroup ? "person.3.fill" : "person.fill").font(.body)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Filming into").font(.caption2).opacity(0.85)
-                    Text(model.gatheringName ?? "Your footage only").font(.headline).lineLimit(1)
+            HStack(spacing: 6) {
+                Image(systemName: inGroup ? "person.3.fill" : "person.fill").font(.caption)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(inGroup ? (model.currentGroupEndsAt.map { "Filming into · ends " + $0.formatted(date: Calendar.current.isDateInToday($0) ? .omitted : .abbreviated, time: .shortened) } ?? "Filming into") : "Filming into")
+                        .font(.system(size: 10)).opacity(0.85).lineLimit(1)
+                    Text(model.gatheringName ?? "Your footage only").font(.subheadline.weight(.semibold)).lineLimit(1)
                 }
-                Spacer(minLength: 8)
-                if inGroup, let end = model.currentGroupEndsAt {
-                    Text("ends " + end.formatted(date: Calendar.current.isDateInToday(end) ? .omitted : .abbreviated, time: .shortened))
-                        .font(.caption).opacity(0.85)
-                }
-                Image(systemName: "chevron.down").font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.down").font(.caption.weight(.semibold))
             }
             .foregroundStyle(inGroup ? Color.white : Color.black)
-            .padding(.horizontal, 14).padding(.vertical, 10)
-            .frame(maxWidth: .infinity)
-            .background(inGroup ? Color(red: 0.325, green: 0.290, blue: 0.718) : Color(red: 0.827, green: 0.820, blue: 0.780), in: RoundedRectangle(cornerRadius: 12))
+            .padding(.horizontal, 12).padding(.vertical, 5)
+            .background(inGroup ? Color(red: 0.325, green: 0.290, blue: 0.718) : Color(red: 0.827, green: 0.820, blue: 0.780), in: Capsule())
         }
         .disabled(recorder.isRecording)
         .accessibilityLabel(inGroup ? "Filming into \(model.gatheringName ?? ""). Change" : "Filming into your footage only. Change")
     }
 
     private var bottomBar: some View {
-        VStack(spacing: 16) {
-            CameraControlsView(controls: recorder.camera.controls, camera: recorder.camera, recording: recorder.isRecording, photoMode: recorder.mode == .photo)
-            Picker("Mode", selection: $recorder.mode) {
-                Text("Video").tag(Recorder.Mode.video)
-                Text("Photo").tag(Recorder.Mode.photo)
+        VStack(spacing: 8) {
+            CameraControlsView(controls: recorder.camera.controls, camera: recorder.camera, recording: recorder.isRecording, photoMode: recorder.mode == .photo,
+                               iconAngle: iconAngle, onReset: { focusPoint = nil; focusHeld = false })
+            HStack {
+                modeSwitch.frame(maxWidth: .infinity, alignment: .leading)
+                shutter
+                Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
             }
-            .pickerStyle(.segmented).frame(width: 200).disabled(recorder.isRecording)
+        }
+    }
+
+    /// Build 28: Video or Photo, small, beside the shutter button.
+    private var modeSwitch: some View {
+        VStack(spacing: 4) {
+            ForEach([Recorder.Mode.video, .photo], id: \.self) { m in
+                Button { recorder.mode = m } label: {
+                    Text(m == .video ? "VIDEO" : "PHOTO").font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(recorder.mode == m ? Color.yellow : Color.white)
+                        .rotationEffect(.degrees(iconAngle))
+                        .frame(width: 64, height: 26)
+                        .background(Color.black.opacity(recorder.mode == m ? 0.6 : 0.35), in: Capsule())
+                }
+            }
+        }
+        .disabled(recorder.isRecording)
+    }
+
+    private var shutter: some View {
+        Group {
             Button {
                 if recorder.mode == .video { recorder.toggleRecording() } else { recorder.takePhoto() }
             } label: {
                 ZStack {
-                    Circle().stroke(.white, lineWidth: 5).frame(width: 78, height: 78)
+                    Circle().stroke(.white, lineWidth: 4).frame(width: 66, height: 66)
                     if recorder.mode == .video {
-                        RoundedRectangle(cornerRadius: recorder.isRecording ? 6 : 31)
-                            .fill(.red).frame(width: recorder.isRecording ? 30 : 62, height: recorder.isRecording ? 30 : 62)
+                        RoundedRectangle(cornerRadius: recorder.isRecording ? 5 : 26)
+                            .fill(.red).frame(width: recorder.isRecording ? 26 : 52, height: recorder.isRecording ? 26 : 52)
                     } else {
-                        Circle().fill(.white).frame(width: 62, height: 62)
+                        Circle().fill(.white).frame(width: 52, height: 52)
                     }
                 }
             }
@@ -128,13 +153,16 @@ struct CameraScreen: View {
         }
     }
 
-    /// Build 27: the yellow square where the camera focuses; with a padlock label when focus and exposure are held.
-    private struct FocusMarkView: View {
+    /// Build 28: the cross hairs, hidden in manual mode, where focus is set by the slider instead.
+    private struct CrosshairLayer: View {
+        @ObservedObject var controls: CameraControls
+        let point: CGPoint?
         let held: Bool
         var body: some View {
-            VStack(spacing: 4) {
-                if held { Text("Focus and exposure held").font(.caption2.weight(.semibold)).padding(.horizontal, 6).padding(.vertical, 3).background(.yellow, in: Capsule()).foregroundStyle(.black) }
-                RoundedRectangle(cornerRadius: 4).stroke(.yellow, lineWidth: 1.5).frame(width: 74, height: 74)
+            GeometryReader { geo in
+                if !controls.manual {
+                    FocusCrosshair(held: held).position(point ?? CGPoint(x: geo.size.width / 2, y: geo.size.height / 2))
+                }
             }
         }
     }

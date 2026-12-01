@@ -9,6 +9,10 @@ struct CameraControlsView: View {
     let recording: Bool
     /// Photo mode shows the photo size; video mode shows 1080p or 4K.
     var photoMode = false
+    /// Build 28: the buttons turn upright when the phone is held sideways.
+    var iconAngle: Double = 0
+    /// Build 28: told when the camera changes or goes back to automatic, so the cross hairs return to the middle.
+    var onReset: () -> Void = {}
     enum Panel { case none, brightness, manual }
     @State private var panel: Panel = .none
     @State private var switching = false
@@ -20,15 +24,14 @@ struct CameraControlsView: View {
             case .manual: manualPanel
             case .none: EmptyView()
             }
-            if controls.lens == .back && controls.stops.count > 1 { lensButtons }
-            toolRow
+            toolRow   // build 28 (Jeff 2026-12-01): one row, half the height, so the picture stays clear
         }
         .foregroundStyle(.white)
         .onChange(of: controls.lens) { _, _ in panel = .none }
     }
 
     private var lensButtons: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 4) {
             ForEach(controls.stops) { s in
                 let current = nearestStop()?.id == s.id
                 Button {
@@ -36,15 +39,16 @@ struct CameraControlsView: View {
                     camera.setZoom(s.factor, smooth: true)
                 } label: {
                     Text(current ? CameraControls.label(controls.shownZoom) + "×" : s.label)
-                        .font(.caption.weight(.bold).monospacedDigit())
+                        .font(.caption2.weight(.bold).monospacedDigit())
                         .foregroundStyle(current ? Color.yellow : Color.white)
-                        .frame(width: current ? 44 : 36, height: current ? 44 : 36)
+                        .rotationEffect(.degrees(iconAngle))
+                        .frame(width: 30, height: 30)
                         .background(Color.black.opacity(0.55), in: Circle())
                 }
                 .accessibilityLabel("Zoom \(s.label) times")
             }
         }
-        .padding(6).background(Color.black.opacity(0.25), in: Capsule())
+        .padding(3).background(Color.black.opacity(0.25), in: Capsule())
     }
 
     /// The lens button the current zoom belongs to: the highest one at or below it.
@@ -53,26 +57,27 @@ struct CameraControlsView: View {
     }
 
     private var toolRow: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 6) {
             tool(controls.lens == .front ? "Back camera" : "Selfie", "arrow.triangle.2.circlepath.camera") {
                 guard !switching else { return }
                 switching = true
                 Task {
                     try? await camera.switchLens(to: controls.lens == .front ? .back : .front)
                     switching = false
+                    onReset()
                 }
             }
             .disabled(recording || switching)
             if photoMode {
                 if controls.photoSizes.count > 1, let size = controls.photoSize {
-                    tool(size.label, "photo") {
+                    tool(size.label, "photo", text: "\(size.megapixels)MP") {
                         let all = controls.photoSizes
                         let i = all.firstIndex(of: size) ?? 0
                         controls.photoSize = all[(i + 1) % all.count]; controls.saveChoices()
                     }
                 }
             } else if controls.can4K {
-                tool(controls.videoQuality.label, "film") {
+                tool(controls.videoQuality.label, "film", text: controls.videoQuality == .uhd4K ? "4K" : "HD") {
                     guard !switching else { return }
                     switching = true
                     let next: CameraControls.VideoQuality = controls.videoQuality == .uhd4K ? .hd1080 : .uhd4K
@@ -81,6 +86,7 @@ struct CameraControlsView: View {
                 }
                 .disabled(recording || switching)
             }
+            if controls.lens == .back && controls.stops.count > 1 { lensButtons }
             tool("Brightness", "sun.max", on: panel == .brightness || controls.brightness != 0) { panel = panel == .brightness ? .none : .brightness }
                 .disabled(controls.manual)
             tool("Manual", "slider.horizontal.3", on: controls.manual) {
@@ -92,20 +98,23 @@ struct CameraControlsView: View {
                 tool("Auto", "a.circle") {
                     controls.manual = false; controls.locked = false; controls.brightness = 0; panel = .none
                     camera.resetAutomatic()
+                    onReset()
                 }
             }
         }
     }
 
-    private func tool(_ label: String, _ icon: String, on: Bool = false, _ action: @escaping () -> Void) -> some View {
+    /// Build 28: a small round button, icon only (or a short word such as 4K), turned upright when the phone is sideways.
+    private func tool(_ label: String, _ icon: String, on: Bool = false, text: String? = nil, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            VStack(spacing: 2) {
-                Image(systemName: icon).font(.system(size: 18, weight: .semibold))
-                Text(label).font(.caption2)
+            Group {
+                if let text { Text(text).font(.system(size: 11, weight: .heavy)).minimumScaleFactor(0.7) }
+                else { Image(systemName: icon).font(.system(size: 15, weight: .semibold)) }
             }
             .foregroundStyle(on ? Color.yellow : Color.white)
-            .frame(minWidth: 58, minHeight: 44)
-            .background(Color.black.opacity(0.45), in: RoundedRectangle(cornerRadius: 10))
+            .rotationEffect(.degrees(iconAngle))
+            .frame(width: 32, height: 32)
+            .background(Color.black.opacity(0.5), in: Circle())
         }
         .accessibilityLabel(label)
     }
@@ -137,11 +146,11 @@ struct CameraControlsView: View {
 
     private func sliderRow(_ name: String, _ shown: String, value: Binding<Double>, range: ClosedRange<Double>) -> some View {
         HStack(spacing: 10) {
-            Text(name).font(.caption.weight(.semibold)).frame(width: 74, alignment: .leading)
-            Slider(value: value, in: range).tint(.yellow)
-            Text(shown).font(.caption.monospacedDigit()).frame(width: 62, alignment: .trailing)
+            Text(name).font(.caption2.weight(.semibold)).frame(width: 64, alignment: .leading)
+            Slider(value: value, in: range).tint(.yellow).controlSize(.mini)
+            Text(shown).font(.caption2.monospacedDigit()).frame(width: 56, alignment: .trailing)
         }
-        .padding(.horizontal, 12).padding(.vertical, 6)
+        .padding(.horizontal, 10).padding(.vertical, 2)
         .background(Color.black.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
     }
 }
