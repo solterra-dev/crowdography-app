@@ -16,7 +16,7 @@ final class CameraControls: ObservableObject {
     struct PhotoSize: Identifiable, Equatable {
         let width: Int32; let height: Int32
         var id: String { "\(width)x\(height)" }
-        var megapixels: Int { Int((Double(width) * Double(height) / 1_000_000).rounded()) }
+        var megapixels: Int { Int(Double(width) * Double(height) / 1_000_000) }   // whole millions, as Apple names them: 12, 24, 48
         var label: String { "\(megapixels) MP" }
     }
     @Published var videoQuality: VideoQuality = CameraControls.savedQuality
