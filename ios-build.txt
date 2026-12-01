@@ -1,21 +1,21 @@
-commit 2de910f84567d72b007e412e0f133e35cdcbc34c  Xcode 26.6  result success  Tue Dec  1 05:02:59 UTC 2026
+commit 46038d7ff8304248285f826b9ca1191e637b1106  Xcode 26.6  result success  Tue Dec  1 12:48:32 UTC 2026
 Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' started.
-Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' passed (0.007 seconds).
 Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' started.
-Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' passed (0.007 seconds).
 Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' started.
-Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' passed (0.001 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' passed (0.002 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
 Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testInitials]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testInitials]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testInitials]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' started.
@@ -23,274 +23,277 @@ Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' passed 
 Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' passed (0.004 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' passed (0.006 seconds).
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.018 (0.916) seconds
+Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' passed (0.018 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.040 (2.245) seconds
 Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' started.
 Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' passed (0.001 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.244) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' passed (0.002 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.142) seconds
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' started.
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.005 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.045 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.010 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.049 (0.051) seconds
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.002 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.023 (0.303) seconds
 Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.006 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.682 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.002 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.033) seconds
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.692 (0.695) seconds
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.024 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.031 (0.034) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.010 (0.165) seconds
 Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' started.
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.021 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.001 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.724) seconds
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.025 (0.027) seconds
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' started.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.001 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' started.
-Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' started.
-Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.002 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.022) seconds
 Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.008 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.041 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.083 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.000 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.045 (0.047) seconds
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.095 (0.100) seconds
 Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' started.
-Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' started.
-Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.009 seconds).
 Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' started.
-Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' started.
-Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (2.945 seconds).
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (4.174 seconds).
 Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' started.
-Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.023 seconds).
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' started.
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
-Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' started.
-Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.009 seconds).
 Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
-Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.246 seconds).
-	 Executed 9 tests, with 0 failures (0 unexpected) in 3.211 (3.312) seconds
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.003 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 4.227 (4.376) seconds
 Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.078 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
 Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.082 (0.084) seconds
-	 Executed 65 tests, with 0 failures (0 unexpected) in 3.467 (6.156) seconds
-	 Executed 65 tests, with 0 failures (0 unexpected) in 3.467 (6.403) seconds
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.002 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.024) seconds
+	 Executed 66 tests, with 0 failures (0 unexpected) in 5.159 (8.414) seconds
+	 Executed 66 tests, with 0 failures (0 unexpected) in 5.159 (8.417) seconds
 ** TEST SUCCEEDED **
 ---
-Test Suite 'CameraPathTests' passed at 2026-12-01 05:02:44.869.
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.018 (0.916) seconds
-Test Suite 'CameraQualityTests' started at 2026-12-01 05:02:44.869.
-Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' started.
-Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' passed (0.001 seconds).
-Test Suite 'CameraQualityTests' passed at 2026-12-01 05:02:45.114.
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.244) seconds
-Test Suite 'ClipTitleTests' started at 2026-12-01 05:02:45.114.
+Test Suite 'CameraQualityTests' passed at 2026-12-01 12:48:13.303.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ClipTitleTests' started at 2026-12-01 12:48:13.526.
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' passed (0.002 seconds).
-Test Suite 'ClipTitleTests' passed at 2026-12-01 05:02:45.121.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
-Test Suite 'FootageByDayAndPlaceTests' started at 2026-12-01 05:02:45.121.
+Test Suite 'ClipTitleTests' passed at 2026-12-01 12:48:13.668.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.142) seconds
+Test Suite 'FootageByDayAndPlaceTests' started at 2026-12-01 12:48:13.669.
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' started.
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.005 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.045 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.010 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.001 seconds).
-Test Suite 'FootageByDayAndPlaceTests' passed at 2026-12-01 05:02:45.172.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.049 (0.051) seconds
-Test Suite 'FootageItemTests' started at 2026-12-01 05:02:45.211.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.002 seconds).
+Test Suite 'FootageByDayAndPlaceTests' passed at 2026-12-01 12:48:13.972.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.023 (0.303) seconds
+Test Suite 'FootageItemTests' started at 2026-12-01 12:48:13.972.
 Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.006 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.682 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.002 seconds).
-Test Suite 'FootageItemTests' passed at 2026-12-01 05:02:45.245.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.033) seconds
-Test Suite 'GroupTimelineTests' started at 2026-12-01 05:02:45.245.
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.001 seconds).
+Test Suite 'FootageItemTests' passed at 2026-12-01 12:48:14.668.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.692 (0.695) seconds
+Test Suite 'GroupTimelineTests' started at 2026-12-01 12:48:14.669.
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.024 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' passed (0.001 seconds).
-Test Suite 'GroupTimelineTests' passed at 2026-12-01 05:02:45.279.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.031 (0.034) seconds
-Test Suite 'LoginNameTests' started at 2026-12-01 05:02:45.279.
+Test Suite 'GroupTimelineTests' passed at 2026-12-01 12:48:14.834.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.010 (0.165) seconds
+Test Suite 'LoginNameTests' started at 2026-12-01 12:48:14.834.
 Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' started.
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.021 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.001 seconds).
-Test Suite 'LoginNameTests' passed at 2026-12-01 05:02:46.003.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.724) seconds
-Test Suite 'PasswordRuleTests' started at 2026-12-01 05:02:46.003.
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.002 seconds).
+Test Suite 'LoginNameTests' passed at 2026-12-01 12:48:14.861.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.025 (0.027) seconds
+Test Suite 'MotionLevelTests' started at 2026-12-01 12:48:14.861.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' started.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.001 seconds).
+Test Suite 'MotionLevelTests' passed at 2026-12-01 12:48:14.862.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PasswordRuleTests' started at 2026-12-01 12:48:14.888.
 Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' started.
-Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' started.
-Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.002 seconds).
-Test Suite 'PasswordRuleTests' passed at 2026-12-01 05:02:46.010.
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
-Test Suite 'PersonNameTests' started at 2026-12-01 05:02:46.010.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.001 seconds).
+Test Suite 'PasswordRuleTests' passed at 2026-12-01 12:48:14.910.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.022) seconds
+Test Suite 'PersonNameTests' started at 2026-12-01 12:48:14.911.
 Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.008 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.041 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.083 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.000 seconds).
-Test Suite 'PersonNameTests' passed at 2026-12-01 05:02:46.056.
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.045 (0.047) seconds
-Test Suite 'StatementTests' started at 2026-12-01 05:02:46.057.
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.002 seconds).
+Test Suite 'PersonNameTests' passed at 2026-12-01 12:48:15.011.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.095 (0.100) seconds
+Test Suite 'StatementTests' started at 2026-12-01 12:48:15.011.
 Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' started.
-Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' started.
-Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.009 seconds).
 Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' started.
-Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' started.
-Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (2.945 seconds).
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (4.174 seconds).
 Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' started.
-Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.023 seconds).
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' started.
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
-Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' started.
-Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.009 seconds).
 Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
-Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.246 seconds).
-Test Suite 'StatementTests' passed at 2026-12-01 05:02:49.369.
-	 Executed 9 tests, with 0 failures (0 unexpected) in 3.211 (3.312) seconds
-Test Suite 'ViewingCopyTests' started at 2026-12-01 05:02:49.369.
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.003 seconds).
+Test Suite 'StatementTests' passed at 2026-12-01 12:48:19.388.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 4.227 (4.376) seconds
+Test Suite 'ViewingCopyTests' started at 2026-12-01 12:48:19.388.
 Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.078 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
 Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
-Test Suite 'ViewingCopyTests' passed at 2026-12-01 05:02:49.454.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.082 (0.084) seconds
-Test Suite 'CrowdographyTests.xctest' passed at 2026-12-01 05:02:49.454.
-	 Executed 65 tests, with 0 failures (0 unexpected) in 3.467 (6.156) seconds
-Test Suite 'All tests' passed at 2026-12-01 05:02:49.700.
-	 Executed 65 tests, with 0 failures (0 unexpected) in 3.467 (6.403) seconds
-2026-12-01 05:02:51.276 xcodebuild[2654:12334] [MT] IDETestOperationsObserverDebug: 155.874 elapsed -- Testing started completed.
-2026-12-01 05:02:51.276 xcodebuild[2654:12334] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-01 05:02:51.276 xcodebuild[2654:12334] [MT] IDETestOperationsObserverDebug: 155.874 sec, +155.874 sec -- end
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.002 seconds).
+Test Suite 'ViewingCopyTests' passed at 2026-12-01 12:48:19.413.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.024) seconds
+Test Suite 'CrowdographyTests.xctest' passed at 2026-12-01 12:48:19.418.
+	 Executed 66 tests, with 0 failures (0 unexpected) in 5.159 (8.414) seconds
+Test Suite 'All tests' passed at 2026-12-01 12:48:19.419.
+	 Executed 66 tests, with 0 failures (0 unexpected) in 5.159 (8.417) seconds
+2026-12-01 12:48:20.858 xcodebuild[1484:8205] [MT] IDETestOperationsObserverDebug: 307.329 elapsed -- Testing started completed.
+2026-12-01 12:48:20.858 xcodebuild[1484:8205] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-01 12:48:20.859 xcodebuild[1484:8205] [MT] IDETestOperationsObserverDebug: 307.329 sec, +307.329 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.01_04-59-44-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.01_12-42-27-+0000.xcresult
 
 ** TEST SUCCEEDED **
 
