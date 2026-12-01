@@ -42,12 +42,33 @@ final class UploadQueue: ObservableObject {
         self.deviceId = deviceId
         self.key = key
         kick()
+        recheckRefused()   // build 27
     }
 
     func add(_ job: CaptureJob) {
         jobs.append(job)
         save()
         kick()
+    }
+
+    /// Build 27: asks the server again about clips it refused. A group's rule can be put right afterwards (Jeff 2026-11-30,
+    /// a group made by an older build with an area), and the server then checks the clip again; the list should say so.
+    func recheckRefused() {
+        guard let deviceId, let key else { return }
+        let ids = jobs.filter { $0.stage == .rejected && $0.captureId != nil }.map(\.id)
+        guard !ids.isEmpty else { return }
+        Task {
+            for id in ids {
+                guard let i = jobs.firstIndex(where: { $0.id == id }), let cid = jobs[i].captureId,
+                      let r = try? await api.postSigned("/v1/captures/status", ["capture_id": cid], deviceId: deviceId, key: key).body,
+                      (r["status"] as? String) == "verified",
+                      let j = jobs.firstIndex(where: { $0.id == id }) else { continue }
+                var job = jobs[j]
+                job.stage = .verified; job.lastProblem = nil; job.failedChecks = []
+                update(j, job)
+            }
+            kick()
+        }
     }
 
     /// Run the queue now (after a new piece, a finished upload, or the app coming back to the screen).

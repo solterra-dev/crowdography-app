@@ -46,7 +46,14 @@ final class FootageLibrary: ObservableObject {
             items = (r["items"] as? [[String: Any]] ?? []).compactMap { FootageItem($0, receivedAt: now) }
             nextBefore = r["next_before"] as? String
             problem = nil
-        } catch { problem = error.localizedDescription }
+        } catch { if !Self.wasCancelled(error) { problem = error.localizedDescription } }
+    }
+
+    /// Build 27: a refresh that was interrupted (the screen closed or a newer refresh began) is not a problem to show.
+    static func wasCancelled(_ e: Error) -> Bool {
+        if e is CancellationError { return true }
+        let ns = e as NSError
+        return ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled
     }
 
     /// Loads the next, older page when the person scrolls to the end.
@@ -61,7 +68,7 @@ final class FootageLibrary: ObservableObject {
             let more = (r["items"] as? [[String: Any]] ?? []).compactMap { FootageItem($0, receivedAt: now) }
             items.append(contentsOf: more.filter { !known.contains($0.id) })
             nextBefore = r["next_before"] as? String
-        } catch { problem = error.localizedDescription }
+        } catch { if !Self.wasCancelled(error) { problem = error.localizedDescription } }
     }
 
     /// A link that works right now: the one that came with the list while it is fresh, otherwise a new one from Chronum.

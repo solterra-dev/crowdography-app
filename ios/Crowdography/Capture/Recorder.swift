@@ -115,6 +115,7 @@ final class Recorder: ObservableObject {
     private func beginPiece(ticket: Ticket, fix: CLLocation) {
         let url = CaptureStore.fileURL(UUID().uuidString + ".mov")
         current = (ticket, fix, url, nil)
+        path.camera = camera.controls.lens.rawValue   // build 27: the selfie camera faces the other way
         path.begin(url)
         pieceNo += 1
         camera.startPiece(to: url)
@@ -220,6 +221,7 @@ final class Recorder: ObservableObject {
                 let at = Date()
                 // Build 24 (Jeff 2026-11-26): which way the camera points as the shutter fires, read while the photo is taken.
                 if !isRecording { location.startHeading() }
+                path.camera = camera.controls.lens.rawValue
                 let aim = Task { await self.path.snapshot(location: fix) }
                 let data = try await camera.capturePhoto()
                 let pathData = await aim.value

@@ -35,6 +35,7 @@ struct UploadsView: View {
                     if places[k] == nil, let p = await TimeZoneBook.shared.place(lat: job.lat, lng: job.lng) { places[k] = p }
                 }
             }
+            .task { queue.recheckRefused() }   // build 27: a refused clip the server later verified shows as verified
             .overlay { if queue.jobs.isEmpty { Text("Nothing here. Finished clips are under Your footage.").foregroundStyle(.secondary) } }
             .safeAreaInset(edge: .bottom) {
                 if let author {

@@ -7,11 +7,31 @@ struct CameraScreen: View {
     @State private var showPicker = false
     @State private var showUploads = false
     @State private var startProblem: String?
+    /// Build 27: where the person tapped to focus, shown for a moment; `held` when they pressed and held.
+    @State private var focusMark: (point: CGPoint, held: Bool, id: UUID)?
+    @State private var pinchStart: CGFloat = 1
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ZStack {
-            CameraPreview(session: recorder.camera.session).ignoresSafeArea()
+            CameraPreview(session: recorder.camera.session, onFocus: { devicePoint, screenPoint, hold in
+                let c = recorder.camera.controls
+                if c.manual { return }   // manual mode: focus and exposure are set by the sliders
+                recorder.camera.focus(at: devicePoint, lock: hold)
+                c.locked = hold
+                let mark = (screenPoint, hold, UUID()); focusMark = mark
+                DispatchQueue.main.asyncAfter(deadline: .now() + (hold ? 2.5 : 1.2)) { if focusMark?.id == mark.2 { focusMark = nil } }
+            }, onPinch: { scale, began in
+                let c = recorder.camera.controls
+                if began { pinchStart = c.zoom }
+                let z = min(max(pinchStart * scale, c.minZoom), c.maxZoom)
+                c.zoom = z
+                recorder.camera.setZoom(z, smooth: false)
+            })
+            .ignoresSafeArea()
+            if let m = focusMark {
+                FocusMarkView(held: m.held).position(m.point).ignoresSafeArea().allowsHitTesting(false)
+            }
             VStack(spacing: 10) {
                 topBar
                 filmingIntoBar
@@ -85,6 +105,7 @@ struct CameraScreen: View {
 
     private var bottomBar: some View {
         VStack(spacing: 16) {
+            CameraControlsView(controls: recorder.camera.controls, camera: recorder.camera, recording: recorder.isRecording)
             Picker("Mode", selection: $recorder.mode) {
                 Text("Video").tag(Recorder.Mode.video)
                 Text("Photo").tag(Recorder.Mode.photo)
@@ -104,6 +125,17 @@ struct CameraScreen: View {
                 }
             }
             .accessibilityLabel(recorder.mode == .video ? (recorder.isRecording ? "Stop filming" : "Start filming") : "Take photo")
+        }
+    }
+
+    /// Build 27: the yellow square where the camera focuses; with a padlock label when focus and exposure are held.
+    private struct FocusMarkView: View {
+        let held: Bool
+        var body: some View {
+            VStack(spacing: 4) {
+                if held { Text("Focus and exposure held").font(.caption2.weight(.semibold)).padding(.horizontal, 6).padding(.vertical, 3).background(.yellow, in: Capsule()).foregroundStyle(.black) }
+                RoundedRectangle(cornerRadius: 4).stroke(.yellow, lineWidth: 1.5).frame(width: 74, height: 74)
+            }
         }
     }
 

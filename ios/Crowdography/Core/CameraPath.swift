@@ -7,6 +7,9 @@ struct CameraPath: Equatable {
     let loc: [[Double]]
     /// [t, azimuth, pitch, qx, qy, qz, qw, compass, compass accuracy]; azimuth and compass are negative when unknown.
     let aim: [[Double]]
+    /// Build 27: "back", or "front" for a selfie. The aim readings are always the back camera's direction, so a selfie
+    /// looks the opposite way.
+    var camera: String = "back"
 
     struct Pose: Equatable {
         let lat: Double
@@ -23,12 +26,12 @@ struct CameraPath: Equatable {
     ]
 
     /// The file the phone signs. Numbers are rounded so a 15-minute piece stays a few hundred kilobytes.
-    static func encode(startedAt: Date, frame: String, loc: [[Double]], aim: [[Double]]) -> Data? {
+    static func encode(startedAt: Date, frame: String, loc: [[Double]], aim: [[Double]], camera: String = "back") -> Data? {
         func round(_ rows: [[Double]], _ places: [Int]) -> [[Double]] {
             rows.map { r in r.enumerated().map { i, v in
                 let p = pow(10, Double(places[min(i, places.count - 1)])); return (v * p).rounded() / p } }
         }
-        let o: [String: Any] = ["v": 1, "camera": "back", "started_at": UTC.string(startedAt), "frame": frame, "fields": fieldNames,
+        let o: [String: Any] = ["v": 1, "camera": camera == "front" ? "front" : "back", "started_at": UTC.string(startedAt), "frame": frame, "fields": fieldNames,
                                 "loc": round(loc, [0, 7, 7, 1, 2, 1, 1]), "aim": round(aim, [0, 1, 1, 4, 4, 4, 4, 1, 1])]
         return try? JSONSerialization.data(withJSONObject: o, options: [.sortedKeys, .withoutEscapingSlashes])
     }
@@ -42,6 +45,7 @@ struct CameraPath: Equatable {
         guard let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any], (o["v"] as? Int) == 1 else { return nil }
         func rows(_ k: String) -> [[Double]] { (o[k] as? [[Any]] ?? []).map { $0.compactMap { ($0 as? NSNumber)?.doubleValue } } }
         self.init(loc: rows("loc"), aim: rows("aim"))
+        camera = (o["camera"] as? String) == "front" ? "front" : "back"
         if loc.isEmpty && aim.isEmpty { return nil }
     }
 
@@ -55,6 +59,7 @@ struct CameraPath: Equatable {
         if let a = nearest(aim, t, within: 1500) {
             if a.count > 1, a[1] >= 0 { az = a[1] } else if a.count > 7, a[7] >= 0 { az = a[7] }
         }
+        if let a = az, camera == "front" { az = (a + 180).truncatingRemainder(dividingBy: 360) }   // build 27: the selfie camera faces the other way
         if az == nil, place.speed >= 2, place.course >= 0 { az = place.course }
         return Pose(lat: place.lat, lng: place.lng, accuracyM: place.acc, azimuth: az, speedMps: place.speed >= 0 ? place.speed : nil)
     }

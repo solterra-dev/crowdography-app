@@ -26,6 +26,9 @@ final class PathRecorder {
     /// Each reading is also handed to the camera, which writes it into the video's data track.
     var onLocation: ((CLLocation) -> Void)?
     var onAim: ((String) -> Void)?
+    /// Build 27: "back", or "front" for the selfie camera, which points the opposite way to the readings. Fixed per piece.
+    var camera = "back"
+    private var cameraOf: [URL: String] = [:]
 
     var frameName: String {
         switch frame {
@@ -38,15 +41,17 @@ final class PathRecorder {
     /// Opens a path for the piece filmed to `url`. Readings start now; `setStart` fixes the real first-frame time.
     func begin(_ url: URL) {
         segments[url] = Segment(startMs: Date().timeIntervalSince1970 * 1000)
+        cameraOf[url] = camera
         startSensors()
     }
     func setStart(_ url: URL, at date: Date) { segments[url]?.startMs = date.timeIntervalSince1970 * 1000 }
-    func cancel(_ url: URL) { segments[url] = nil; if segments.isEmpty { stopSensors() } }
+    func cancel(_ url: URL) { segments[url] = nil; cameraOf[url] = nil; if segments.isEmpty { stopSensors() } }
 
     /// Closes the piece's path and returns its file bytes, keeping only readings from its first to its last frame
     /// (a second either side). Nil when there were no readings at all.
     func finish(_ url: URL, endedAt: Date) -> Data? {
         guard let seg = segments.removeValue(forKey: url) else { return nil }
+        let cam = cameraOf.removeValue(forKey: url) ?? "back"
         if segments.isEmpty { stopSensors() }
         let length = endedAt.timeIntervalSince1970 * 1000 - seg.startMs
         func within(_ rows: [[Double]]) -> [[Double]] {
@@ -58,7 +63,7 @@ final class PathRecorder {
         }
         let loc = within(seg.loc), aim = within(seg.aim)
         guard !loc.isEmpty || !aim.isEmpty else { return nil }
-        return CameraPath.encode(startedAt: Date(timeIntervalSince1970: seg.startMs / 1000), frame: frameName, loc: loc, aim: aim)
+        return CameraPath.encode(startedAt: Date(timeIntervalSince1970: seg.startMs / 1000), frame: frameName, loc: loc, aim: aim, camera: cam)
     }
 
     /// For a photo (build 24): where the phone is and which way the camera points as the shutter fires. Readings for about

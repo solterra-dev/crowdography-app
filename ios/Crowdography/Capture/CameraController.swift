@@ -13,6 +13,11 @@ final class CameraController: NSObject {
     private let photoOutput = AVCapturePhotoOutput()
     private var configured = false
     private var cameraDevice: AVCaptureDevice?
+    private var videoInput: AVCaptureDeviceInput?
+    /// Build 27 (Jeff 2026-11-30): which way is up, from how the phone is held, so a clip or photo taken sideways is not saved sideways.
+    private var rotation: AVCaptureDevice.RotationCoordinator?   // read and set on the main queue only
+    /// What the camera screen shows: lens, zoom, focus and exposure (build 27).
+    let controls = CameraControls()
     /// Build 21: a data track in the video file itself, carrying where the phone was and which way the camera pointed
     /// (Jeff 2026-11-26). Written while recording, so it is part of the original and inside the proof.
     private var metadataInput: AVCaptureMetadataInput?
@@ -49,6 +54,150 @@ final class CameraController: NSObject {
                 do { try self.configureOnQueue(); c.resume() } catch { c.resume(throwing: error) }
             }
         }
+        await deviceChanged()
+    }
+
+    // MARK: build 27 (Jeff 2026-11-30): lenses, selfie camera, zoom, focus, exposure and the right way up
+
+    enum Lens: String { case back, front }
+
+    /// The best camera on that side: on the back, the multi-lens camera that zooms smoothly from ultra wide to telephoto.
+    private static func device(_ lens: Lens) -> AVCaptureDevice? {
+        if lens == .front {
+            return AVCaptureDevice.default(.builtInTrueDepthCamera, for: .video, position: .front)
+                ?? AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .front)
+        }
+        for t in [AVCaptureDevice.DeviceType.builtInTripleCamera, .builtInDualWideCamera, .builtInDualCamera, .builtInWideAngleCamera] {
+            if let d = AVCaptureDevice.default(t, for: .video, position: .back) { return d }
+        }
+        return nil
+    }
+
+    /// HEVC for video, and never mirrored: a selfie is saved as the scene really was, like the phone's own camera does.
+    private func setUpOutputConnections() {
+        if let conn = movieOutput.connection(with: .video) {
+            if movieOutput.availableVideoCodecTypes.contains(.hevc) {
+                movieOutput.setOutputSettings([AVVideoCodecKey: AVVideoCodecType.hevc], for: conn)
+            }
+            if conn.isVideoMirroringSupported { conn.automaticallyAdjustsVideoMirroring = false; conn.isVideoMirrored = false }
+            if conn.isVideoRotationAngleSupported(90) { conn.videoRotationAngle = 90 }
+        }
+        if let conn = photoOutput.connection(with: .video), conn.isVideoMirroringSupported {
+            conn.automaticallyAdjustsVideoMirroring = false; conn.isVideoMirrored = false
+        }
+    }
+
+    /// Switches between the back camera and the selfie camera. Not while recording: one recording stays on one camera.
+    func switchLens(to lens: Lens) async throws {
+        guard !movieOutput.isRecording, let new = Self.device(lens) else { return }
+        try await withCheckedThrowingContinuation { (c: CheckedContinuation<Void, Error>) in
+            queue.async {
+                do {
+                    try ExceptionGuard.run {
+                        let input = try AVCaptureDeviceInput(device: new)
+                        self.session.beginConfiguration()
+                        defer { self.session.commitConfiguration() }
+                        if let old = self.videoInput { self.session.removeInput(old) }
+                        guard self.session.canAddInput(input) else {
+                            if let old = self.videoInput, self.session.canAddInput(old) { self.session.addInput(old) }
+                            throw CameraError.setupFailed
+                        }
+                        self.session.addInput(input)
+                        self.videoInput = input; self.cameraDevice = new
+                        if self.session.canSetSessionPreset(.hd4K3840x2160) { self.session.sessionPreset = .hd4K3840x2160 }
+                        else if self.session.canSetSessionPreset(.high) { self.session.sessionPreset = .high }
+                        self.setUpOutputConnections()
+                    }
+                    try? ExceptionGuard.run { try self.lockFrameRate() }
+                    c.resume()
+                } catch { c.resume(throwing: error) }
+            }
+        }
+        await deviceChanged()
+    }
+
+    /// After the camera changed: a new up-and-down reader, and the screen's controls set to what this camera can do.
+    @MainActor private func deviceChanged() async {
+        let d: AVCaptureDevice? = await withCheckedContinuation { c in queue.async { c.resume(returning: self.cameraDevice) } }
+        guard let d else { return }
+        rotation = AVCaptureDevice.RotationCoordinator(device: d, previewLayer: nil)
+        controls.load(from: d)
+    }
+
+    /// The angle a clip or photo should be saved at, from how the phone is held right now.
+    @MainActor private func captureAngle() -> CGFloat {
+        rotation?.videoRotationAngleForHorizonLevelCapture ?? 90
+    }
+
+    /// Runs a change on the camera, locked for configuration, on the camera's own queue. Refusals are ignored: a control
+    /// that does not take simply stays where it was.
+    private func adjust(_ change: @escaping (AVCaptureDevice) throws -> Void) {
+        queue.async {
+            guard let d = self.cameraDevice else { return }
+            try? ExceptionGuard.run {
+                try d.lockForConfiguration()
+                defer { d.unlockForConfiguration() }
+                try change(d)
+            }
+        }
+    }
+
+    /// Zoom, as the camera's own zoom factor. `smooth` glides there, for the lens buttons; a pinch sets it at once.
+    func setZoom(_ factor: CGFloat, smooth: Bool) {
+        adjust { d in
+            let f = min(max(factor, d.minAvailableVideoZoomFactor), d.maxAvailableVideoZoomFactor)
+            if smooth { d.ramp(toVideoZoomFactor: f, withRate: 8) } else { d.cancelVideoZoomRamp(); d.videoZoomFactor = f }
+        }
+    }
+
+    /// Tap: focus and exposure on that spot, still following the scene. Press and hold: focus and exposure there, then held.
+    /// `point` is in the camera's own coordinates (0 to 1), from the preview.
+    func focus(at point: CGPoint, lock: Bool) {
+        adjust { d in
+            if d.isFocusPointOfInterestSupported { d.focusPointOfInterest = point }
+            let fm: AVCaptureDevice.FocusMode = lock ? .autoFocus : .continuousAutoFocus
+            if d.isFocusModeSupported(fm) { d.focusMode = fm }
+            if d.isExposurePointOfInterestSupported { d.exposurePointOfInterest = point }
+            let em: AVCaptureDevice.ExposureMode = lock ? .autoExpose : .continuousAutoExposure
+            if d.isExposureModeSupported(em) { d.exposureMode = em }
+            d.isSubjectAreaChangeMonitoringEnabled = !lock
+        }
+    }
+
+    /// Back to fully automatic: focus and exposure follow the middle of the picture, brightness neutral.
+    func resetAutomatic() {
+        adjust { d in
+            let mid = CGPoint(x: 0.5, y: 0.5)
+            if d.isFocusPointOfInterestSupported { d.focusPointOfInterest = mid }
+            if d.isFocusModeSupported(.continuousAutoFocus) { d.focusMode = .continuousAutoFocus }
+            if d.isExposurePointOfInterestSupported { d.exposurePointOfInterest = mid }
+            if d.isExposureModeSupported(.continuousAutoExposure) { d.exposureMode = .continuousAutoExposure }
+            d.setExposureTargetBias(0, completionHandler: nil)
+        }
+    }
+
+    /// Brighter or darker than the camera would choose by itself, in stops.
+    func setBrightness(_ bias: Float) {
+        adjust { d in d.setExposureTargetBias(min(max(bias, d.minExposureTargetBias), d.maxExposureTargetBias), completionHandler: nil) }
+    }
+
+    /// Manual exposure: shutter time in seconds and light sensitivity (ISO). Kept within what the camera and 30 frames a second allow.
+    func setManualExposure(seconds: Double, iso: Float) {
+        adjust { d in
+            guard d.isExposureModeSupported(.custom) else { return }
+            let f = d.activeFormat
+            let longest = min(f.maxExposureDuration.seconds, 1.0 / Double(Config.maxFramesPerSecond))
+            let s = min(max(seconds, f.minExposureDuration.seconds), longest)
+            d.setExposureModeCustom(duration: CMTime(seconds: s, preferredTimescale: 1_000_000), iso: min(max(iso, f.minISO), f.maxISO), completionHandler: nil)
+        }
+    }
+
+    /// Manual focus: 0 is closest, 1 is farthest.
+    func setManualFocus(_ position: Float) {
+        adjust { d in
+            guard d.isLockingFocusWithCustomLensPositionSupported else { return }
+            d.setFocusModeLocked(lensPosition: min(max(position, 0), 1), completionHandler: nil)
+        }
     }
 
     private func configureOnQueue() throws {
@@ -67,11 +216,11 @@ final class CameraController: NSObject {
         session.inputs.forEach { session.removeInput($0) }      // a clean start if an earlier try stopped half way
         session.outputs.forEach { session.removeOutput($0) }
 
-        guard let cam = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else { throw CameraError.noCamera }
+        guard let cam = Self.device(.back) else { throw CameraError.noCamera }
         let camIn = try AVCaptureDeviceInput(device: cam)
         guard session.canAddInput(camIn) else { throw CameraError.setupFailed }
         session.addInput(camIn)
-        cameraDevice = cam
+        cameraDevice = cam; videoInput = camIn
         if let mic = AVCaptureDevice.default(for: .audio), let micIn = try? AVCaptureDeviceInput(device: mic), session.canAddInput(micIn) {
             session.addInput(micIn)
         }
@@ -83,12 +232,7 @@ final class CameraController: NSObject {
         guard session.canAddOutput(photoOutput) else { throw CameraError.setupFailed }
         session.addOutput(photoOutput)
         movieOutput.maxRecordedDuration = CMTime(seconds: Config.maxPieceSeconds, preferredTimescale: 600)
-        if let conn = movieOutput.connection(with: .video) {
-            if movieOutput.availableVideoCodecTypes.contains(.hevc) {
-                movieOutput.setOutputSettings([AVVideoCodecKey: AVVideoCodecType.hevc], for: conn)
-            }
-            if conn.isVideoRotationAngleSupported(90) { conn.videoRotationAngle = 90 }
-        }
+        setUpOutputConnections()
         photoOutput.maxPhotoQualityPrioritization = .quality
         try? ExceptionGuard.run { self.addDataTrack() }   // never stops the camera: without it the separate signed path still has everything
     }
@@ -146,8 +290,10 @@ final class CameraController: NSObject {
 
     var isRecording: Bool { movieOutput.isRecording }
 
-    func startPiece(to url: URL) {
+    @MainActor func startPiece(to url: URL) {
+        let angle = captureAngle()   // build 27: saved the way the phone is held when the recording starts
         queue.async {
+            if let conn = self.movieOutput.connection(with: .video), conn.isVideoRotationAngleSupported(angle) { conn.videoRotationAngle = angle }
             do { try ExceptionGuard.run { self.movieOutput.startRecording(to: url, recordingDelegate: self) } }
             catch { let e = error; Task { @MainActor in self.onPieceFinished?(url, false, e) } }
         }
@@ -162,8 +308,9 @@ final class CameraController: NSObject {
         queue.async { try? ExceptionGuard.run { if self.movieOutput.isRecording { self.movieOutput.stopRecording() } } }
     }
 
-    func capturePhoto() async throws -> Data {
-        try await withCheckedThrowingContinuation { (c: CheckedContinuation<Data, Error>) in
+    @MainActor func capturePhoto() async throws -> Data {
+        let angle = captureAngle()   // build 27: the way the phone is held as the shutter fires
+        return try await withCheckedThrowingContinuation { (c: CheckedContinuation<Data, Error>) in
             queue.async {
                 var registered: Int64?
                 do {
@@ -172,7 +319,7 @@ final class CameraController: NSObject {
                             ? AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.hevc])
                             : AVCapturePhotoSettings()
                         settings.photoQualityPrioritization = .quality
-                        if let conn = self.photoOutput.connection(with: .video), conn.isVideoRotationAngleSupported(90) { conn.videoRotationAngle = 90 }
+                        if let conn = self.photoOutput.connection(with: .video), conn.isVideoRotationAngleSupported(angle) { conn.videoRotationAngle = angle }
                         self.handlerLock.lock(); self.photoHandlers[settings.uniqueID] = { c.resume(with: $0) }; self.handlerLock.unlock()
                         registered = settings.uniqueID
                         self.photoOutput.capturePhoto(with: settings, delegate: self)
