@@ -138,7 +138,7 @@ struct CrowdsHomeView: View {
         }
         .padding(.top, 10).padding(.bottom, 4)
         .frame(maxWidth: .infinity)
-        .background(Theme.paper.shadow(.drop(color: .black.opacity(0.08), radius: 6, y: -2)).ignoresSafeArea(edges: .bottom))
+        .background(Rectangle().fill(Theme.paper).shadow(color: .black.opacity(0.08), radius: 6, y: -2).ignoresSafeArea(edges: .bottom))
     }
 
     private func tab(_ label: String, _ icon: String, on: Bool, _ action: @escaping () -> Void) -> some View {

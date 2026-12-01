@@ -33,7 +33,8 @@ struct CrowdCover: View {
         .task(id: key) {
             guard photo == nil, let strip else { return }
             let k = "cover-" + key
-            let sheet = StripStore.shared.cached(k) ?? (await StripStore.shared.load(k, from: strip))
+            var sheet = StripStore.shared.cached(k)
+            if sheet == nil { sheet = await StripStore.shared.load(k, from: strip) }
             if let sheet { frame = sheet.cropping(to: StripLayout.cellRect(cell: 0, sheetSize: CGSize(width: sheet.width, height: sheet.height))) }
         }
     }
@@ -61,7 +62,8 @@ struct ClipThumb: View {
         .clipped()
         .task(id: key) {
             guard clip.isVideo, clip.stripURLs.indices.contains(at.strip) else { return }
-            let sheet = StripStore.shared.cached(key) ?? (await StripStore.shared.load(key, from: clip.stripURLs[at.strip]))
+            var sheet = StripStore.shared.cached(key)
+            if sheet == nil { sheet = await StripStore.shared.load(key, from: clip.stripURLs[at.strip]) }
             if let sheet { frame = sheet.cropping(to: StripLayout.cellRect(cell: at.cell, sheetSize: CGSize(width: sheet.width, height: sheet.height))) }
         }
     }
