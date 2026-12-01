@@ -1,28 +1,29 @@
-commit cbc905e69767e2a15badfebf94f015b6539eee26  build 28  result cancelled  key ready: yes  Tue Dec  1 04:51:34 UTC 2026
-** ARCHIVE SUCCEEDED **
+commit 60f41be9f4b3cc11b5cd13d3c3f18820f3219a1b  build 30  result failure  key ready: yes  Tue Dec  1 04:52:35 UTC 2026
+/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/CameraControls.swift:93:9: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+** ARCHIVE FAILED **
 ---
+/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/System/Library/Frameworks/AVFoundation.framework/Headers/AVAssetReaderOutput.h:201:12: note: class 'AVAssetReaderTrackOutput' does not conform to the 'Sendable' protocol
+@interface AVAssetReaderTrackOutput : AVAssetReaderOutput
+           ^
+
+Failed frontend command:
+/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/APIClient.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/App/AppModel.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/BackgroundUploader.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/BackgroundWork.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/CameraController.swift
+LinkAssetCatalog /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Resources/Assets.xcassets (in target 'Crowdography' from project 'Crowdography')
     cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    /bin/chmod -RH u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
+    builtin-linkAssetCatalog --thinned /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/IntermediateBuildFilesPath/Crowdography.build/Release-iphoneos/Crowdography.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/IntermediateBuildFilesPath/Crowdography.build/Release-iphoneos/Crowdography.build/assetcatalog_dependencies_thinned --th
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app/AppIcon76x76@2x~ipad.png (in target 'Crowdography' from project 'Crowdography')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app/AppIcon60x60@2x.png (in target 'Crowdography' from project 'Crowdography')
+note: Emplaced /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app/Assets.car (in target 'Crowdography' from project 'Crowdography')
 
-CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
+ProcessInfoPlistFile /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app/Info.plist /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Info.plist (in target 'Crowdography' from project 'Crowdography')
     cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-    Signing Identity:     "Sign to Run Locally"
-    
-    /usr/bin/codesign --force --sign - --entitlements /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/IntermediateBuildFilesPath/Crowdography.build/Release-iphoneos/Crowdography.build/Crowdography.app.xcent --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
+    builtin-infoPlistUtility /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Archiv
 
-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
+** ARCHIVE FAILED **
 
-Validate /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app -shallow-bundle -infoplist-subpath Info.plist
 
-Touch /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
-
-** ARCHIVE SUCCEEDED **
-
-2026-12-01 04:51:30.721 xcodebuild[2630:11704] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/Crowdography_2026-12-01_04-51-30.712.xcdistributionlogs".
+The following build commands failed:
+	CompileSwift normal arm64 (in target 'Crowdography' from project 'Crowdography')
+	SwiftCompile normal arm64 Compiling\ APIClient.swift,\ AppModel.swift,\ BackgroundUploader.swift,\ BackgroundWork.swift,\ CameraController.swift,\ CameraControls.swift,\ CameraControlsView.swift,\ CameraPath.swift,\ CameraPreview.swift,\ CameraScreen.swift,\ CaptureJob.swift,\ CaptureKey.swift,\ ClipTitle.swift,\ ClockCheck.swift,\ Config.swift,\ CopyMaker.swift,\ CrowdographyApp.swift,\ DeviceRegistrar.swift,\ ExceptionGuard.swift,\ FootageItem.swift,\ FootageLibrary.swift,\ FootageSections.swift,\ FootageViewer.swift,\ GroupMapView.swift,\ GroupModels.swift,\ GroupPickerSheet.swift,\ GroupW
+	Archiving project Crowdography with scheme Crowdography
+(3 failures)
