@@ -17,7 +17,7 @@ final class ClipTitleTests: XCTestCase {
     }
     func testDetailShowsDateLengthAndGroupButNoPartOne() {
         let d = ClipTitle.detail(startedAt: at, endedAt: at.addingTimeInterval(184), zone: chicago, isPhoto: false, segmentNo: 1, groupName: "Trip home")
-        XCTAssertEqual(d, "Nov 29 · 3 min 4 s · Group: Trip home")
+        XCTAssertEqual(d, "Nov 29 · 3 min 4 s · Crowd: Trip home")
     }
     func testDetailShowsPartTwoForALongRecording() {
         let d = ClipTitle.detail(startedAt: at, endedAt: at.addingTimeInterval(42), zone: chicago, isPhoto: false, segmentNo: 2, groupName: nil)
@@ -29,6 +29,6 @@ final class ClipTitleTests: XCTestCase {
         XCTAssertEqual(ClipTitle.length(3720), "1 h 2 min")
     }
     func testProblemInPlainWords() {
-        XCTAssertEqual(ClipTitle.problem(["inside_area"]), "Not verified: it was filmed outside the group's area.")
+        XCTAssertEqual(ClipTitle.problem(["inside_area"]), "Not verified: it was filmed outside the crowd's area.")
     }
 }
