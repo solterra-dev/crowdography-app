@@ -33,19 +33,21 @@ struct RootView: View {
     }
 }
 
-/// The opening screen: the Crowdography mark and name while the phone is checked and the camera gets ready.
+/// The opening screen (build 29: the official logo Jeff sent 2026-12-01, on the light background of the new design) while
+/// the phone is checked, the camera gets ready and, if needed, the person logs in.
 struct SplashView: View {
     var body: some View {
         ZStack {
             Color("LaunchBackground").ignoresSafeArea()
-            VStack(spacing: 18) {
-                Image("LaunchMark").resizable().scaledToFit().frame(width: 120, height: 120)
-                Text("Crowdography").font(.system(size: 34, weight: .semibold, design: .rounded)).foregroundStyle(.white)
-                Text("Real footage, proven.").font(.subheadline).foregroundStyle(.white.opacity(0.7))
-                ProgressView().tint(.white).padding(.top, 24)
-                Text("Checking this phone is genuine…").font(.footnote).foregroundStyle(.white.opacity(0.55))
+            VStack(spacing: 22) {
+                Image("LaunchMark").resizable().scaledToFit().frame(height: 120).accessibilityHidden(true)
+                Image("Wordmark").resizable().scaledToFit().frame(maxWidth: 260).accessibilityLabel("Crowdography")
+                Text("Real footage, proven.").font(.subheadline).foregroundStyle(Theme.soft)
+                ProgressView().tint(Theme.ink).padding(.top, 24)
+                Text("Checking this phone is genuine…").font(.footnote).foregroundStyle(Theme.soft)
             }
             .padding(32)
         }
+        .preferredColorScheme(.light)
     }
 }
