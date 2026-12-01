@@ -89,13 +89,16 @@ final class CameraControls: ObservableObject {
         canManualExposure = d.isExposureModeSupported(.custom)
         manual = false; locked = false
         can4K = d.supportsSessionPreset(.hd4K3840x2160)
-        var seen = Set<String>()
-        photoSizes = d.activeFormat.supportedMaxPhotoDimensions
-            .map { PhotoSize(width: $0.width, height: $0.height) }
-            .sorted { Int($0.width) * Int($0.height) < Int($1.width) * Int($1.height) }
-            .filter { seen.insert(String($0.megapixels)).inserted }
-        let wanted = UserDefaults.standard.integer(forKey: "camera.photoMegapixels")
-        photoSize = photoSizes.last { wanted == 0 || $0.megapixels <= wanted } ?? photoSizes.first
+        var sizes: [PhotoSize] = []
+        for dim in d.activeFormat.supportedMaxPhotoDimensions {
+            let p = PhotoSize(width: dim.width, height: dim.height)
+            if !sizes.contains(where: { $0.megapixels == p.megapixels }) { sizes.append(p) }
+        }
+        sizes.sort { (a: PhotoSize, b: PhotoSize) -> Bool in a.megapixels < b.megapixels }
+        photoSizes = sizes
+        let wanted: Int = UserDefaults.standard.integer(forKey: "camera.photoMegapixels")
+        let fitting: PhotoSize? = sizes.last(where: { (p: PhotoSize) -> Bool in wanted == 0 || p.megapixels <= wanted })
+        photoSize = fitting ?? sizes.first
     }
 
     /// 0.5, 1, 2, 2.4, 5: whole numbers without a decimal.
