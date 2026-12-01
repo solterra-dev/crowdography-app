@@ -126,3 +126,4 @@ struct ShapedClipThumb: View {
         return CGImageSourceCreateThumbnailAtIndex(src, 0, opts as CFDictionary)
     }
 }
+// Build 30: re-run after GitHub had no Mac free (2026-12-01 3:30 PM EST).
