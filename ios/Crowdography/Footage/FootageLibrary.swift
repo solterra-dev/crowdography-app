@@ -50,7 +50,7 @@ final class FootageLibrary: ObservableObject {
     }
 
     /// Build 27: a refresh that was interrupted (the screen closed or a newer refresh began) is not a problem to show.
-    static func wasCancelled(_ e: Error) -> Bool {
+    nonisolated static func wasCancelled(_ e: Error) -> Bool {
         if e is CancellationError { return true }
         let ns = e as NSError
         return ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled
