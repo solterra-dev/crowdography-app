@@ -195,7 +195,7 @@ final class AppModel: ObservableObject {
             currentGroupId = gid
             hostSeesOriginals = r["host_sees_originals"] as? Bool ?? false
             notice = r["notice"] as? String
-            recorder.gatheringChanged(gid)
+            recorder.gatheringChanged(gid, name: gatheringName)
         } catch {
             notice = error.localizedDescription
         }
@@ -205,36 +205,33 @@ final class AppModel: ObservableObject {
         gatheringName = nil
         currentGroupId = nil
         hostSeesOriginals = false
-        recorder.gatheringChanged(nil)
+        recorder.gatheringChanged(nil, name: nil)
     }
 
     // MARK: groups (Jeff 2026-11-26: a group code, then every angle of the same moment)
 
     struct StartedGroup: Identifiable { let id: String; let name: String; let code: String }
 
-    /// Starts a group around where this phone is now, lasting `hours`, and films into it from now on. The code is shown to share.
+    /// Starts a group lasting `hours`, with no area limit, and films into it from now on. The code is shown to share.
     func startGroup(name: String, hours: Int) async throws -> StartedGroup {
         guard let deviceId, let key else { throw APIError(status: 0, code: "not_ready", message: notReady) }
-        guard let fix = location.currentFix else {
-            throw APIError(status: 0, code: "no_location", message: "Waiting for your location. Make sure Crowdography may use your location, then try again.")
-        }
+        // Jeff 2026-11-30: a group has no area limit. A trip moves; the group goes wherever its members film.
         let iso = ISO8601DateFormatter()
         let body: [String: Any] = ["gathering_name": name, "gathering_kind": "public_gathering",
-                                   "starts_at": iso.string(from: Date().addingTimeInterval(-60)), "ends_at": iso.string(from: Date().addingTimeInterval(Double(hours) * 3600)),
-                                   "area_lat": fix.coordinate.latitude, "area_lng": fix.coordinate.longitude, "area_radius_m": 5000]
+                                   "starts_at": iso.string(from: Date().addingTimeInterval(-60)), "ends_at": iso.string(from: Date().addingTimeInterval(Double(hours) * 3600))]
         let r = try await APIClient.shared.postSigned("/v1/gatherings", body, deviceId: deviceId, key: key).body
         guard let gid = r["gathering_id"] as? String, let code = r["join_code"] as? String else {
             throw APIError(status: 0, code: "no_group", message: "Chronum did not confirm the group. Try again.")
         }
         gatheringName = name; currentGroupId = gid; hostSeesOriginals = false; notice = nil
-        recorder.gatheringChanged(gid)
+        recorder.gatheringChanged(gid, name: name)
         return StartedGroup(id: gid, name: name, code: code)
     }
 
     /// Films into one of your groups from now on.
     func useGroup(_ g: GroupSummary) {
         gatheringName = g.name; currentGroupId = g.id; hostSeesOriginals = !g.isHost
-        recorder.gatheringChanged(g.id)
+        recorder.gatheringChanged(g.id, name: g.name)
     }
 
     func myGroups() async throws -> [GroupSummary] {

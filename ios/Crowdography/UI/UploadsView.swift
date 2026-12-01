@@ -10,19 +10,29 @@ struct UploadsView: View {
     @State private var askSignOut = false
     @State private var signingOut = false
     @State private var signOutProblem: String?
+    /// Place names and time zones already looked up, by TimeZoneBook.key.
+    @State private var places: [String: TimeZoneBook.Place] = [:]
 
     var body: some View {
         NavigationStack {
             List(queue.jobs.reversed()) { job in
+                let place = places[TimeZoneBook.key(lat: job.lat, lng: job.lng)]
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack {
+                    HStack(alignment: .firstTextBaseline) {
                         Image(systemName: job.isPhoto ? "photo" : "video")
-                        Text(job.isPhoto ? "Photo" : "Video piece \(job.segmentNo)").font(.headline)
+                        // Build 26 (Jeff 2026-11-29): the place and the local time where it was filmed, not "Video piece 1".
+                        Text(ClipTitle.title(place: place, at: job.startedAt, isPhoto: job.isPhoto)).font(.headline).lineLimit(2)
                         Spacer()
                         Text(label(job.stage)).font(.caption.weight(.semibold)).foregroundStyle(color(job.stage))
                     }
-                    Text(job.startedAt.formatted(date: .abbreviated, time: .standard)).font(.caption).foregroundStyle(.secondary)
+                    Text(ClipTitle.detail(startedAt: job.startedAt, endedAt: job.endedAt, zone: place?.zone, isPhoto: job.isPhoto,
+                                          segmentNo: job.segmentNo, groupName: job.groupName))
+                        .font(.caption).foregroundStyle(.secondary)
                     if let p = job.lastProblem { Text(p).font(.caption).foregroundStyle(.orange) }
+                }
+                .task(id: job.id) {
+                    let k = TimeZoneBook.key(lat: job.lat, lng: job.lng)
+                    if places[k] == nil, let p = await TimeZoneBook.shared.place(lat: job.lat, lng: job.lng) { places[k] = p }
                 }
             }
             .overlay { if queue.jobs.isEmpty { Text("Nothing here. Finished clips are under Your footage.").foregroundStyle(.secondary) } }

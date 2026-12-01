@@ -95,7 +95,7 @@ final class UploadQueue: ObservableObject {
                     job.stage = .rejected
                     let checks = r["checks"] as? [[String: Any]] ?? []
                     job.failedChecks = checks.filter { ($0["passed"] as? Bool) == false }.compactMap { $0["check"] as? String }
-                    job.lastProblem = "Chronum could not verify this piece: " + job.failedChecks.joined(separator: ", ")
+                    job.lastProblem = ClipTitle.problem(job.failedChecks)
                 default:
                     update(i, job); scheduleRetry(after: 20); return false
                 }
@@ -158,7 +158,7 @@ final class UploadQueue: ObservableObject {
             if !verified {
                 let checks = r.body["checks"] as? [[String: Any]] ?? []
                 job.failedChecks = checks.filter { ($0["passed"] as? Bool) == false }.compactMap { $0["check"] as? String }
-                job.lastProblem = "Chronum could not verify this piece: " + job.failedChecks.joined(separator: ", ")
+                job.lastProblem = ClipTitle.problem(job.failedChecks)
             }
             update(i, job)
             return true

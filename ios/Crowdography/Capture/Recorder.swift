@@ -23,6 +23,8 @@ final class Recorder: ObservableObject {
     private var deviceId: String?
     private var key: CaptureKey?
     var gatheringId: String?
+    /// The group's name, kept on each clip so the uploads list can show it.
+    var gatheringName: String?
 
     // The piece being filmed and what it will need.
     private var chainId = UUID().uuidString
@@ -79,8 +81,8 @@ final class Recorder: ObservableObject {
     }
 
     /// Changing gatherings throws away the spare ticket, which was issued for the old one.
-    func gatheringChanged(_ id: String?) {
-        gatheringId = id
+    func gatheringChanged(_ id: String?, name: String? = nil) {
+        gatheringId = id; gatheringName = id == nil ? nil : name
         spare = nil
         refillSpare()
     }
@@ -181,6 +183,7 @@ final class Recorder: ObservableObject {
         var job = CaptureJob(id: UUID().uuidString, fileName: cur.url.lastPathComponent, mimeType: "video/quicktime", chainId: chain,
                              segmentNo: segmentNo, ticket: cur.ticket, startedAt: started, endedAt: ended,
                              lat: cur.fix.coordinate.latitude, lng: cur.fix.coordinate.longitude, accuracyM: cur.fix.horizontalAccuracy)
+        if cur.ticket.gatheringId != nil { job.groupName = gatheringName }
         // Build 21: the camera path goes in a small file next to the clip; its fingerprint is signed with the clip.
         if let data = path.finish(cur.url, endedAt: ended) {
             let name = cur.url.deletingPathExtension().lastPathComponent + ".path.json"
@@ -226,6 +229,7 @@ final class Recorder: ObservableObject {
                 var job = CaptureJob(id: UUID().uuidString, fileName: name, mimeType: "image/heic", chainId: UUID().uuidString,
                                      segmentNo: 1, ticket: t, startedAt: at, endedAt: at,
                                      lat: fix.coordinate.latitude, lng: fix.coordinate.longitude, accuracyM: fix.horizontalAccuracy)
+                if t.gatheringId != nil { job.groupName = gatheringName }
                 if let pathData, (try? pathData.write(to: CaptureStore.fileURL(base + ".path.json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])) != nil {
                     job.pathFileName = base + ".path.json"; job.pathSha256 = Hash.sha256Hex(pathData)
                 }

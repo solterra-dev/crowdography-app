@@ -55,6 +55,8 @@ struct CaptureJob: Codable, Identifiable, Equatable {
     var pathSha256: String? = nil
     /// Build 24: when the phone last asked the server how a background check is going.
     var checkAskedAt: Date? = nil
+    /// Build 26 (Jeff 2026-11-29): the group's name when filmed into a group, for the uploads list.
+    var groupName: String? = nil
 
     var isDone: Bool { stage == .verified || stage == .rejected }
     var isPhoto: Bool { mimeType.hasPrefix("image/") }

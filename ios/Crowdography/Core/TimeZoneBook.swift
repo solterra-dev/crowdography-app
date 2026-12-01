@@ -11,6 +11,8 @@ final class TimeZoneBook {
         let zone: TimeZone?
         /// For example "Portsmouth, OH".
         let name: String?
+        /// A named place there, when Apple knows one, for example "Minneapolis-Saint Paul International Airport".
+        var landmark: String? = nil
     }
 
     static let shared = TimeZoneBook()
@@ -37,7 +39,7 @@ final class TimeZoneBook {
             guard let m = (try? await geocoder.reverseGeocodeLocation(CLLocation(latitude: lat, longitude: lng)))?.first else { return nil }
             let town = m.locality ?? m.subAdministrativeArea ?? m.name
             let name = [town, m.administrativeArea ?? m.country].compactMap { $0 }.joined(separator: ", ")
-            return Place(zone: m.timeZone, name: name.isEmpty ? nil : name)
+            return Place(zone: m.timeZone, name: name.isEmpty ? nil : name, landmark: m.areasOfInterest?.first)
         }
         waiting[k] = t
         chain = Task { _ = await t.value }
