@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 import UIKit
 
@@ -313,7 +314,13 @@ final class UploadQueue: ObservableObject {
                 }
                 remember("path")
             }
-            if job.isPhoto { changeJob(jobId) { $0.copiesDone = true }; return true }
+            if job.isPhoto {
+                // Build 29: the phone's own AI names the photo from the picture itself, when the file is still here.
+                if !stored.contains("named"), FileManager.default.fileExists(atPath: src.path) {
+                    await nameClip(cid, frames: ClipNamer.frames(photoFile: src), deviceId: deviceId, key: key); remember("named")
+                }
+                changeJob(jobId) { $0.copiesDone = true }; return true
+            }
             if !stored.contains("strips") {
                 // Strips first: they are the quickest to make, and they are what puts this angle in the scrolling list.
                 let strips = try await CopyMaker.strips(src, folder: dir)
@@ -322,6 +329,10 @@ final class UploadQueue: ObservableObject {
                     remember("strip\(n)")
                 }
                 remember("strips")
+                // Build 29: the phone's own AI names the clip from a few of its one-a-second frames (free, nothing else leaves the phone).
+                if !stored.contains("named"), let first = strips.first {
+                    await nameClip(cid, frames: ClipNamer.frames(stripFile: first.url, frameCount: first.frames), deviceId: deviceId, key: key); remember("named")
+                }
             }
             for (kind, side, bits) in [("play", CGFloat(1280), 2_500_000), ("tile", CGFloat(960), 1_200_000)] where !stored.contains(kind) {
                 if copiesOnHold { return false }
@@ -350,6 +361,12 @@ final class UploadQueue: ObservableObject {
             if gaveUp { try? FileManager.default.removeItem(at: dir) }
             return gaveUp
         }
+    }
+
+    /// Sends the name the phone's AI gave a clip, marked "ai". A failure is fine: the clip simply has no name yet.
+    private func nameClip(_ captureId: String, frames: [CGImage], deviceId: String, key: CaptureKey) async {
+        guard !frames.isEmpty, let title = await ClipNamer.name(frames: frames) else { return }
+        _ = try? await api.postSigned("/v1/captures/title", ["capture_id": captureId, "title": title, "source": "ai"], deviceId: deviceId, key: key)
     }
 
     /// Asks Chronum for an address for one copy, uploads it, then confirms it (Chronum checks the stored size).

@@ -24,10 +24,13 @@ final class GroupPlayback: ObservableObject {
     private var timeObserver: Any?
     private var endObserver: NSObjectProtocol?
 
+    /// Build 29: the clip tapped in the timeline, played first.
+    var startClipId: String?
+
     init(groupId: String, model: AppModel) {
         self.groupId = groupId
         self.model = model
-        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 10), queue: .main) { [weak self] time in
+        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 30), queue: .main) { [weak self] time in
             Task { @MainActor in self?.tick(time) }
         }
     }
@@ -39,7 +42,8 @@ final class GroupPlayback: ObservableObject {
             if zone == nil, let c = clips.first(where: { $0.lat != nil && $0.lng != nil }), let la = c.lat, let lo = c.lng {
                 Task { self.zone = await TimeZoneBook.shared.zone(lat: la, lng: lo) }   // does not hold up playback
             }
-            if current == nil, let first = clips.first(where: { $0.isVideo }) { await play(first, at: first.startMs) }
+            if current == nil, let id = startClipId, let c = clips.first(where: { $0.id == id }) { await select(c) }
+            else if current == nil, let first = clips.first(where: { $0.isVideo }) { await play(first, at: first.startMs) }
         } catch { problem = error.localizedDescription }
         loaded = true
     }
@@ -83,8 +87,10 @@ final class GroupPlayback: ObservableObject {
         } catch { problem = error.localizedDescription }
     }
 
+    /// Build 29 (Jeff 2026-12-01: the map must follow scrubbing with no delay): the moment follows the player whether it is
+    /// playing or paused, so a jump of 20 seconds moves the map 20 seconds at once. The player reports every jump.
     private func tick(_ time: CMTime) {
-        guard let c = current, c.isVideo, player.timeControlStatus == .playing, time.isNumeric else { return }
+        guard let c = current, c.isVideo, time.isNumeric, player.currentItem != nil else { return }
         momentMs = c.startMs + Int(time.seconds * 1000)
     }
 
@@ -96,7 +102,7 @@ final class GroupPlayback: ObservableObject {
             let shown = n.clip.id
             Task { try? await Task.sleep(nanoseconds: 3_000_000_000); if current?.id == shown { note = nil } }
         } else {
-            note = "That is the end of this group's footage."
+            note = "That is the end of this crowd's footage."
         }
     }
 
@@ -120,9 +126,10 @@ struct GroupWatchView: View {
 
     struct BoothStart: Identifiable { let id = UUID(); let clips: [GroupClip]; let at: Int }
 
-    init(summary: GroupSummary, model: AppModel) {
+    init(summary: GroupSummary, model: AppModel, startClipId: String? = nil) {
         self.summary = summary
-        _playback = StateObject(wrappedValue: GroupPlayback(groupId: summary.id, model: model))
+        let p = GroupPlayback(groupId: summary.id, model: model); p.startClipId = startClipId
+        _playback = StateObject(wrappedValue: p)
     }
 
     var body: some View {
@@ -135,13 +142,22 @@ struct GroupWatchView: View {
             List {
                 if let p = playback.problem { Text(p).font(.footnote).foregroundStyle(.orange) }
                 if playback.loaded && playback.clips.isEmpty && playback.problem == nil {
-                    Text("Nothing filmed in this group yet. Anyone in the group can tap Film to add an angle.").font(.footnote).foregroundStyle(.secondary)
+                    Text("Nothing filmed in this crowd yet. Anyone in the crowd can open the camera to add an angle.").font(.footnote).foregroundStyle(.secondary)
                 }
                 if picking {
                     Text("Pick up to 4 videos for the four-screen view. Leave them unpicked to use the angles running at this moment.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
-                ForEach(playback.clips) { row($0) }
+                // Build 29 (Jeff 2026-12-01): everything filmed at the same time as this clip first, each with its
+                // one-a-second preview at the moment being watched; the rest of the crowd after.
+                let same = sameTime
+                if !same.isEmpty {
+                    Section("Filmed at the same time") { ForEach(same) { row($0) } }
+                }
+                let others = playback.clips.filter { c in !same.contains(where: { $0.id == c.id }) }
+                if !others.isEmpty {
+                    Section(same.isEmpty ? "Every angle" : "Rest of the crowd") { ForEach(others) { row($0) } }
+                }
             }
             .listStyle(.plain)
             .refreshable { await playback.load() }
@@ -158,8 +174,8 @@ struct GroupWatchView: View {
                             .accessibilityLabel(picking ? "Stop picking" : "Four screens")
                     }
                     if let code = summary.joinCode {
-                        ShareLink(item: "Join my Crowdography group \"\(summary.name)\" with the code \(code)") { Image(systemName: "square.and.arrow.up") }
-                            .accessibilityLabel("Share the group code")
+                        ShareLink(item: "Join my Crowdography crowd \"\(summary.name)\" with the code \(code)") { Image(systemName: "square.and.arrow.up") }
+                            .accessibilityLabel("Share the crowd code")
                     }
                     if summary.isLive {
                         Button(model.currentGroupId == summary.id ? "Filming here" : "Film here") { model.useGroup(summary); filmingHere = true }
@@ -169,7 +185,7 @@ struct GroupWatchView: View {
             }
         }
         .alert("Filming into \(summary.name)", isPresented: $filmingHere) { Button("OK", role: .cancel) {} } message: {
-            Text("Everything you film from now on goes into this group, until you leave it under Groups.")
+            Text("Everything you film from now on goes into this crowd, until you pick another or your footage only.")
         }
         .safeAreaInset(edge: .bottom) {
             if picking {
@@ -209,12 +225,18 @@ struct GroupWatchView: View {
     private var info: some View {
         HStack {
             if let c = playback.current {
-                Text(c.filmedBy ?? "Someone in the group").font(.subheadline.weight(.semibold)).lineLimit(1)
+                Text(c.filmedBy ?? "Someone in the crowd").font(.subheadline.weight(.semibold)).lineLimit(1)
             }
             Spacer()
             if let t = playback.momentMs { Text(GroupTimeline.clockLabel(t, zone: playback.zone)).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary) }
         }
         .padding(.horizontal).padding(.vertical, 8)
+    }
+
+    /// The clip being watched and every other clip whose time overlaps it.
+    private var sameTime: [GroupClip] {
+        guard let c = playback.current else { return [] }
+        return playback.clips.filter { $0.id == c.id || ($0.startMs < max(c.endMs, c.startMs + 1000) && $0.endMs > c.startMs) }
     }
 
     private func openBooth() {

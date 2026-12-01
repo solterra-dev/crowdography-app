@@ -11,7 +11,7 @@ enum ClipTitle {
     static func detail(startedAt: Date, endedAt: Date, zone: TimeZone?, isPhoto: Bool, segmentNo: Int, groupName: String?) -> String {
         var parts = [date(startedAt, zone: zone), isPhoto ? "Photo" : length(endedAt.timeIntervalSince(startedAt))]
         if segmentNo > 1 { parts.append("Part \(segmentNo)") }
-        if let g = groupName, !g.isEmpty { parts.append("Group: " + g) }
+        if let g = groupName, !g.isEmpty { parts.append("Crowd: " + g) }
         return parts.joined(separator: " · ")
     }
     /// "3 min 4 s", "42 s", "1 h 2 min".
@@ -30,9 +30,9 @@ enum ClipTitle {
     /// The server's check names in plain words.
     static func problem(_ checks: [String]) -> String {
         let words: [String: String] = [
-            "inside_area": "it was filmed outside the group's area",
-            "inside_time_window": "it was filmed outside the group's time",
-            "gathering_open": "the group is closed",
+            "inside_area": "it was filmed outside the crowd's area",
+            "inside_time_window": "it was filmed outside the crowd's time",
+            "gathering_open": "the crowd is closed",
             "file_hash_matches": "the stored file is not the one this phone filmed",
             "file_size_matches": "the stored file is not the one this phone filmed",
             "signature_valid": "this phone's signature did not match",

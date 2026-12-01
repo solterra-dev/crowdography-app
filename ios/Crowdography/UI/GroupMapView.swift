@@ -123,7 +123,7 @@ struct GroupMapView: View {
     @State private var framed = false
 
     var body: some View {
-        let t = playback.momentMs.map { $0 / 250 * 250 }
+        let t = playback.momentMs.map { $0 / 50 * 50 }   // build 29: follows scrubbing closely
         let marks = GroupMap.markers(playback.clips, paths: store.paths, at: t, current: playback.current?.id)
         return Map(position: $position, interactionModes: [.pan, .zoom]) {   // no turning, so north stays up and the symbols stay true
             ForEach(marks) { m in

@@ -4,6 +4,9 @@ import Foundation
 enum Config {
     /// Chronum's address for Crowdography. Chronum answers at chronumapi.com/v1 (there is no api. subdomain).
     static let apiBase = URL(string: "https://chronumapi.com")!
+    /// Build 29 (Jeff 2026-12-01: invite with a link plus the code). Nil until the join page on crowdography.com is live;
+    /// until then the Invite button shares the code only, so nobody is sent a link that goes nowhere.
+    static let inviteLinkBase: String? = nil
     /// This app's id in Chronum's app list (registered 2026-11-26). Sent when the phone signs up, so the phone, its accounts
     /// and everything it films belong to Crowdography and never mix with another app built on Chronum.
     static let chronumApplicationId = "01M8DKTKRNQFEHA0J3S7QB1RZH"

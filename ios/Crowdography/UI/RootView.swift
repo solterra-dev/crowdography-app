@@ -28,7 +28,7 @@ struct RootView: View {
         case .nameStep:
             NameView()
         case .ready:
-            HomeView(library: model.library, queue: model.queue)
+            CrowdsHomeView(library: model.library, queue: model.queue)   // build 29: Azel's design
         }
     }
 }

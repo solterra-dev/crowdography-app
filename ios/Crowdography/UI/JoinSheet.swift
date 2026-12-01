@@ -14,13 +14,13 @@ struct JoinSheet: View {
                     TextField("8-character code", text: $code)
                         .textInputAutocapitalization(.characters).autocorrectionDisabled().font(.title3.monospaced())
                         .onChange(of: code) { _, v in code = String(v.uppercased().filter { $0.isLetter || $0.isNumber }.prefix(8)) }
-                    Button(busy ? "Joining…" : "Join group") {
+                    Button(busy ? "Joining…" : "Join crowd") {
                         busy = true
                         Task { await model.join(code: code); busy = false; if model.gatheringName != nil { dismiss() } }
                     }
                     .disabled(code.count != 8 || busy)
-                } header: { Text("Join a group") } footer: {
-                    Text("Enter the code the group's host shared. Anything you film after joining goes into the group until it ends.")
+                } header: { Text("Join a crowd") } footer: {
+                    Text("Enter the code someone in the crowd shared. Anything you film after joining goes into the crowd until it ends.")
                 }
             }
             .navigationTitle("Join with a code")

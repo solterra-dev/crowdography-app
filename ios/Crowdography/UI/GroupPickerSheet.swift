@@ -16,14 +16,14 @@ struct GroupPickerSheet: View {
         NavigationStack {
             List {
                 Section {
-                    choice(icon: "person", title: "Your footage only", detail: "No group", selected: model.currentGroupId == nil, enabled: true) {
+                    choice(icon: "person", title: "Your footage only", detail: "No crowd", selected: model.currentGroupId == nil, enabled: true) {
                         model.leaveGathering(); dismiss()
                     }
                 }
-                Section("Your groups") {
+                Section("Your crowds") {
                     if !loaded { ProgressView() }
                     if let problem { Text(problem).font(.footnote).foregroundStyle(.orange) }
-                    if loaded && live.isEmpty && ended.isEmpty && problem == nil { Text("No groups yet.").foregroundStyle(.secondary) }
+                    if loaded && live.isEmpty && ended.isEmpty && problem == nil { Text("No crowds yet.").foregroundStyle(.secondary) }
                     ForEach(live) { g in
                         choice(icon: "person.3", title: g.name, detail: detail(g), selected: model.currentGroupId == g.id, enabled: true) {
                             model.useGroup(g); dismiss()
@@ -34,7 +34,7 @@ struct GroupPickerSheet: View {
                     }
                 }
                 Section {
-                    Button { showStart = true } label: { Label("Start a new group", systemImage: "plus") }
+                    Button { showStart = true } label: { Label("Start a new crowd", systemImage: "plus") }
                     Button { showJoin = true } label: { Label("Join with a code", systemImage: "key") }
                 }
             }

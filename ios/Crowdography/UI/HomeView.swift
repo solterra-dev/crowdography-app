@@ -16,54 +16,12 @@ struct HomeView: View {
     @State private var places: [String: TimeZoneBook.Place] = [:]
 
     private let columns = [GridItem(.adaptive(minimum: 110), spacing: 2)]
+    /// Build 29: the same grid, showing only your clips in no crowd ("Untagged clips"), opened from the crowds screen.
+    var untaggedOnly = false
+    private var shown: [FootageItem] { untaggedOnly ? library.items.filter { $0.gatheringName == nil } : library.items }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 12) {
-                    if queue.pendingCount > 0 { uploadingBar }
-                    if let problem = library.problem {
-                        Text(problem).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).padding(.horizontal)
-                    }
-                    if !library.items.isEmpty {
-                        LazyVGrid(columns: columns, spacing: 2, pinnedViews: [.sectionHeaders]) {
-                            ForEach(FootageSections.group(library.items, zoneFor: { k in k.flatMap { places[$0]?.zone } })) { s in
-                                Section { ForEach(s.items) { tile($0) } } header: { sectionHeader(s) }
-                            }
-                        }
-                        .task(id: library.items.count) { await lookUpPlaces() }
-                    } else if !library.loadedOnce {
-                        ProgressView().padding(.top, 80)
-                    } else if library.problem == nil {
-                        ContentUnavailableView("Nothing filmed yet", systemImage: "video",
-                                               description: Text("Tap Film to record your first verified video or photo."))
-                            .padding(.top, 40)
-                    }
-                }
-                .padding(.bottom, 96)
-            }
-            .refreshable { await library.reload() }
-            .navigationTitle("Your footage")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { showGroups = true } label: { Label("Groups", systemImage: "person.3") }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Section(model.authorName ?? "Account") {
-                            Button { showUploads = true } label: { Label("Uploads from this phone", systemImage: "arrow.up.circle") }
-                        }
-                        Section {
-                            Button(role: .destructive) { askSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
-                        }
-                    } label: {
-                        Image(systemName: "person.crop.circle").font(.title3)
-                    }
-                    .accessibilityLabel("Account")
-                }
-            }
-            .overlay(alignment: .bottom) { filmButton }
-        }
+        Group { if untaggedOnly { page } else { NavigationStack { page } } }
         .task { await library.reload() }
         .onChange(of: queue.pendingCount) { _, _ in Task { await library.reload() } }   // a clip just finished its check
         .fullScreenCover(isPresented: $showCamera, onDismiss: { model.closeCamera(); Task { await library.reload() } }) {
@@ -85,6 +43,53 @@ struct HomeView: View {
         }
     }
 
+    private var page: some View {
+            ScrollView {
+                VStack(spacing: 12) {
+                    if queue.pendingCount > 0 { uploadingBar }
+                    if let problem = library.problem {
+                        Text(problem).font(.footnote).foregroundStyle(.orange).multilineTextAlignment(.center).padding(.horizontal)
+                    }
+                    if !shown.isEmpty {
+                        LazyVGrid(columns: columns, spacing: 2, pinnedViews: [.sectionHeaders]) {
+                            ForEach(FootageSections.group(shown, zoneFor: { k in k.flatMap { places[$0]?.zone } })) { s in
+                                Section { ForEach(s.items) { tile($0) } } header: { sectionHeader(s) }
+                            }
+                        }
+                        .task(id: library.items.count) { await lookUpPlaces() }
+                    } else if !library.loadedOnce {
+                        ProgressView().padding(.top, 80)
+                    } else if library.problem == nil {
+                        ContentUnavailableView("Nothing filmed yet", systemImage: "video",
+                                               description: Text("Tap Film to record your first verified video or photo."))
+                            .padding(.top, 40)
+                    }
+                }
+                .padding(.bottom, 96)
+            }
+            .refreshable { await library.reload() }
+            .navigationTitle(untaggedOnly ? "Untagged clips" : "Your footage")
+            .toolbar { if !untaggedOnly {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showGroups = true } label: { Label("Groups", systemImage: "person.3") }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        Section(model.authorName ?? "Account") {
+                            Button { showUploads = true } label: { Label("Uploads from this phone", systemImage: "arrow.up.circle") }
+                        }
+                        Section {
+                            Button(role: .destructive) { askSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
+                        }
+                    } label: {
+                        Image(systemName: "person.crop.circle").font(.title3)
+                    }
+                    .accessibilityLabel("Account")
+                }
+            } }
+            .overlay(alignment: .bottom) { if !untaggedOnly { filmButton } }
+    }
+
     private func sectionHeader(_ s: FootageSection) -> some View {
         HStack(spacing: 6) {
             Text(FootageSections.dayTitle(s)).font(.subheadline.weight(.semibold))
@@ -96,6 +101,7 @@ struct HomeView: View {
             }
             Spacer()
         }
+        .foregroundStyle(.white)   // build 29: white on the dark bar in light mode too
         .padding(.horizontal, 12).padding(.vertical, 8)
         .background(.black.opacity(0.85))
     }
@@ -170,4 +176,11 @@ struct HomeView: View {
             if item.id == library.items.last?.id { Task { await library.loadMore() } }
         }
     }
+}
+
+/// Build 29: your clips in no crowd, in the same grid as before.
+struct UntaggedClipsView: View {
+    @ObservedObject var library: FootageLibrary
+    @ObservedObject var queue: UploadQueue
+    var body: some View { HomeView(library: library, queue: queue, untaggedOnly: true) }
 }

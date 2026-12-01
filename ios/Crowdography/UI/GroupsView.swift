@@ -16,10 +16,10 @@ struct GroupsView: View {
         NavigationStack {
             List {
                 Section {
-                    Button { showStart = true } label: { Label("Start a group", systemImage: "plus.circle.fill") }
+                    Button { showStart = true } label: { Label("Start a crowd", systemImage: "plus.circle.fill") }
                     Button { showJoin = true } label: { Label("Join with a code", systemImage: "number") }
                 } footer: {
-                    Text("Everyone in a group can watch every angle the group films, lined up to the same moment, with the name of who filmed it.")
+                    Text("Everyone in a crowd can watch every angle the crowd films, lined up to the same moment, with the name of who filmed it.")
                 }
                 Section {
                     Toggle("Share with others filming nearby", isOn: Binding(get: { sharing ?? false }, set: { on in Task { await setSharing(on) } }))
@@ -33,18 +33,18 @@ struct GroupsView: View {
                 } header: {
                     Text("Filmed nearby")
                 } footer: {
-                    Text("When this is on, people who film near you at the same time outside a group can watch your clips from then, with your name, where you were and which way you filmed, and you can watch theirs. Anyone who has it off is never shown.")
+                    Text("When this is on, people who film near you at the same time outside a crowd can watch your clips from then, with your name, where you were and which way you filmed, and you can watch theirs. Anyone who has it off is never shown.")
                 }
-                Section("Your groups") {
+                Section("Your crowds") {
                     if let problem { Text(problem).font(.footnote).foregroundStyle(.orange) }
-                    if loaded && groups.isEmpty && problem == nil { Text("No groups yet.").foregroundStyle(.secondary) }
+                    if loaded && groups.isEmpty && problem == nil { Text("No crowds yet.").foregroundStyle(.secondary) }
                     if !loaded { ProgressView() }
                     ForEach(groups) { g in
                         NavigationLink { GroupWatchView(summary: g, model: model) } label: { row(g) }
                     }
                 }
             }
-            .navigationTitle("Groups")
+            .navigationTitle("Crowds")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .refreshable { await load() }
             .task { await load() }
@@ -96,9 +96,9 @@ struct StartGroupSheet: View {
                         VStack(spacing: 12) {
                             Text("Share this code").font(.headline)
                             Text(s.code).font(.system(size: 40, weight: .bold, design: .monospaced)).textSelection(.enabled)
-                            ShareLink(item: "Join my Crowdography group \"\(s.name)\" with the code \(s.code)") { Label("Share code", systemImage: "square.and.arrow.up") }
+                            ShareLink(item: "Join my Crowdography crowd \"\(s.name)\" with the code \(s.code)") { Label("Share code", systemImage: "square.and.arrow.up") }
                                 .buttonStyle(.borderedProminent)
-                            Text("Anything you film now goes into this group. You can see the code again under Groups.")
+                            Text("Anything you film now goes into this crowd. You can see the code again on the crowd's page.")
                                 .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         }
                         .frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -114,12 +114,12 @@ struct StartGroupSheet: View {
                     }
                     if let problem { Section { Text(problem).font(.footnote).foregroundStyle(.orange) } }
                     Section {
-                        Button(busy ? "Starting…" : "Start group") { start() }
+                        Button(busy ? "Starting…" : "Start crowd") { start() }
                             .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || busy)
                     }
                 }
             }
-            .navigationTitle("Start a group")
+            .navigationTitle("Start a crowd")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
     }

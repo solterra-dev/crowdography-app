@@ -16,6 +16,9 @@ struct GroupSummary: Identifiable, Equatable, Hashable {
     let isMoment: Bool
     let lat: Double?
     let lng: Double?
+    /// Build 29 (0.30): the picture for this crowd on the home screen: the newest clip's first one-a-second frame, or the newest photo.
+    let coverStripURL: URL?
+    let coverPhotoURL: URL?
 
     init?(_ d: [String: Any]) {
         guard let id = d["gathering_id"] as? String, !id.isEmpty, let name = d["gathering_name"] as? String,
@@ -30,6 +33,9 @@ struct GroupSummary: Identifiable, Equatable, Hashable {
         isMoment = (d["kind"] as? String) == "moment" || id.hasPrefix("moment-")
         lat = (d["lat"] as? NSNumber)?.doubleValue
         lng = (d["lng"] as? NSNumber)?.doubleValue
+        let cover = d["cover"] as? [String: Any]
+        coverStripURL = (cover?["strip"] as? String).flatMap { URL(string: $0) }
+        coverPhotoURL = (cover?["photo"] as? String).flatMap { URL(string: $0) }
     }
 }
 
@@ -57,6 +63,9 @@ struct GroupClip: Identifiable, Equatable {
     let pathURL: URL?
     /// True when the filming phone checked its clock against Chronum's, so start and end are on the server's clock.
     let clockChecked: Bool
+    /// Build 29 (0.30): the clip's name, given by the person who filmed it ("person") or their phone's own AI ("ai").
+    let title: String?
+    let titleSource: String?
 
     init?(_ d: [String: Any]) {
         guard let id = d["capture_id"] as? String, !id.isEmpty, let s = Self.int(d["start_ms"]), let e = Self.int(d["end_ms"]) else { return nil }
@@ -75,6 +84,8 @@ struct GroupClip: Identifiable, Equatable {
         stripURLs = (copies?["strips"] as? [String] ?? []).compactMap { URL(string: $0) }
         pathURL = (copies?["path"] as? String).flatMap { URL(string: $0) }
         clockChecked = d["clock_checked"] as? Bool ?? false
+        title = (d["title"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        titleSource = d["title_source"] as? String
     }
 
     /// What the big screen plays: the playback copy when there is one, otherwise the original.

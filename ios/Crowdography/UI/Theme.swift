@@ -1,0 +1,68 @@
+import SwiftUI
+
+/// Build 29 (Jeff 2026-12-01): the colors of Azel's design for the crowd screens: warm paper, Crowdography red, a tan outline.
+enum Theme {
+    static let paper = Color(red: 0.961, green: 0.945, blue: 0.922)
+    static let card = Color.white.opacity(0.55)
+    static let red = Color(red: 1.0, green: 0.098, blue: 0.2)
+    static let tan = Color(red: 0.827, green: 0.659, blue: 0.4)
+    static let ink = Color(red: 0.08, green: 0.08, blue: 0.08)
+    static let soft = Color(red: 0.42, green: 0.42, blue: 0.42)
+    static let night = Color(red: 0.11, green: 0.11, blue: 0.11)
+}
+
+/// A crowd's picture: the newest photo, or the first one-a-second frame of the newest video, or a plain panel.
+struct CrowdCover: View {
+    let photo: URL?
+    let strip: URL?
+    let key: String
+    @State private var frame: CGImage?
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [Theme.night, Color(red: 0.3, green: 0.08, blue: 0.1)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            if let photo {
+                AsyncImage(url: photo) { img in img.resizable().scaledToFill() } placeholder: { Color.clear }
+            } else if let frame {
+                Image(decorative: frame, scale: 1).resizable().scaledToFill()
+            } else {
+                Image(systemName: "video").font(.title).foregroundStyle(.white.opacity(0.35))
+            }
+        }
+        .clipped()
+        .task(id: key) {
+            guard photo == nil, let strip else { return }
+            let k = "cover-" + key
+            let sheet = StripStore.shared.cached(k) ?? (await StripStore.shared.load(k, from: strip))
+            if let sheet { frame = sheet.cropping(to: StripLayout.cellRect(cell: 0, sheetSize: CGSize(width: sheet.width, height: sheet.height))) }
+        }
+    }
+}
+
+/// One frame from a clip's one-a-second strip at a given second, filling its box (for timeline thumbnails).
+struct ClipThumb: View {
+    let clip: GroupClip
+    var second: Int = 0
+    @State private var frame: CGImage?
+
+    var body: some View {
+        let at = StripLayout.locate(startMs: clip.startMs, endMs: clip.endMs, at: clip.startMs + second * 1000)
+        let key = clip.id + "-" + String(at.strip)
+        return ZStack {
+            Theme.night
+            if !clip.isVideo, let u = clip.viewURL {
+                AsyncImage(url: u) { img in img.resizable().scaledToFill() } placeholder: { ProgressView().tint(.white) }
+            } else if let frame {
+                Image(decorative: frame, scale: 1).resizable().scaledToFill()
+            } else {
+                Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.white.opacity(0.4))
+            }
+        }
+        .clipped()
+        .task(id: key) {
+            guard clip.isVideo, clip.stripURLs.indices.contains(at.strip) else { return }
+            let sheet = StripStore.shared.cached(key) ?? (await StripStore.shared.load(key, from: clip.stripURLs[at.strip]))
+            if let sheet { frame = sheet.cropping(to: StripLayout.cellRect(cell: at.cell, sheetSize: CGSize(width: sheet.width, height: sheet.height))) }
+        }
+    }
+}
