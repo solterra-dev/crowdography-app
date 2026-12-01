@@ -1,33 +1,28 @@
-commit 7245471c92591d4a022291b8dec2bb8fc69b9140  build 27  result success  key ready: yes  Tue Dec  1 02:50:22 UTC 2026
+commit cbc905e69767e2a15badfebf94f015b6539eee26  build 28  result cancelled  key ready: yes  Tue Dec  1 04:51:34 UTC 2026
 ** ARCHIVE SUCCEEDED **
-2026-12-01 02:50:21.668 xcodebuild[2554:11216] Progress 100%: Upload succeeded.
-warning: exportArchive App Store Connect Warning. Apple Vision Pro support issue. The app contains the following UIRequiredDeviceCapabilities values, which aren’t supported in visionOS: [still-camera].
-warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
-Uploaded Crowdography
-** EXPORT SUCCEEDED **
 ---
-2026-12-01 02:49:12.577 xcodebuild[2554:11226] Progress 0%: Preparing to upload ‘Crowdography.ipa’…
-2026-12-01 02:49:37.966 xcodebuild[2554:11179] Progress 0%: Analyzing package…
-2026-12-01 02:49:38.848 xcodebuild[2554:11216] Progress 0%: Sending analysis to App Store Connect…
-2026-12-01 02:49:39.660 xcodebuild[2554:11216] Progress 0%: Waiting for App Store Connect analysis response…
-2026-12-01 02:49:40.903 xcodebuild[2554:11216] Progress 0%: Waiting for App Store Connect analysis response…
-2026-12-01 02:49:56.889 xcodebuild[2554:11216] Progress 0%: Sending SPI analysis to App Store Connect…
-2026-12-01 02:49:57.471 xcodebuild[2554:11216] Progress 0%: Waiting for App Store Connect SPI analysis response…
-2026-12-01 02:49:58.752 xcodebuild[2554:11216] Progress 0%: Waiting for App Store Connect SPI analysis response…
-2026-12-01 02:50:19.243 xcodebuild[2554:11216] Progress 0%: Requesting upload instructions from App Store Connect…
-2026-12-01 02:50:19.974 xcodebuild[2554:11216] Progress 0%: Preparing file for upload to App Store Connect…
-2026-12-01 02:50:19.984 xcodebuild[2554:11216] Progress 0%: Preparing file for upload to App Store Connect…
-2026-12-01 02:50:19.985 xcodebuild[2554:11216] Progress 0%: Uploading to App Store Connect…
-2026-12-01 02:50:20.005 xcodebuild[2554:11216] Progress 100%: Uploading to App Store Connect…
-2026-12-01 02:50:20.007 xcodebuild[2554:11216] Progress 100%: Uploading to App Store Connect…
-2026-12-01 02:50:20.254 xcodebuild[2554:11216] Progress 100%: Completing upload…
-2026-12-01 02:50:21.552 xcodebuild[2554:11216] Progress 100%: Waiting for package to begin processing…
-2026-12-01 02:50:21.664 xcodebuild[2554:11216] Progress 100%: Uploaded package is processing.
-2026-12-01 02:50:21.668 xcodebuild[2554:11216] Progress 100%: Upload succeeded.
-warning: exportArchive App Store Connect Warning. Apple Vision Pro support issue. The app contains the following UIRequiredDeviceCapabilities values, which aren’t supported in visionOS: [still-camera].
+    cd /Users/runner/work/crowdography-app/crowdography-app/ios
+    /bin/chmod -RH u+w,go-w,a+rX /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
 
-warning: exportArchive App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.
+CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
+    cd /Users/runner/work/crowdography-app/crowdography-app/ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/IntermediateBuildFilesPath/Crowdography.build/Release-iphoneos/Crowdography.build/Crowdography.app.xcent --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
 
-Uploaded Crowdography
-** EXPORT SUCCEEDED **
+RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
+    cd /Users/runner/work/crowdography-app/crowdography-app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
 
+Validate /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
+    cd /Users/runner/work/crowdography-app/crowdography-app/ios
+    builtin-validationUtility /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app (in target 'Crowdography' from project 'Crowdography')
+    cd /Users/runner/work/crowdography-app/crowdography-app/ios
+    /usr/bin/touch -c /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/ArchiveIntermediates/Crowdography/InstallationBuildProductsLocation/Applications/Crowdography.app
+
+** ARCHIVE SUCCEEDED **
+
+2026-12-01 04:51:30.721 xcodebuild[2630:11704] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/Crowdography_2026-12-01_04-51-30.712.xcdistributionlogs".
