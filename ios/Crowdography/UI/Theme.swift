@@ -68,3 +68,4 @@ struct ClipThumb: View {
         }
     }
 }
+// Build 29 logo build: re-run after GitHub had no Mac free (2026-12-01).
