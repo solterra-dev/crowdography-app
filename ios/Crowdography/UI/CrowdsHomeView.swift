@@ -13,10 +13,9 @@ struct CrowdsHomeView: View {
     @State private var problem: String?
     @State private var places: [String: String] = [:]
     @State private var showCamera = false
-    @State private var showStart = false
-    @State private var showJoin = false
-    @State private var showUploads = false
-    @State private var showProfile = false
+    /// Build 30: one sheet at a time. Several separate sheets on one screen is why the profile button did nothing (Jeff 2026-12-01).
+    enum Sheet: String, Identifiable { case start, join, uploads, profile; var id: String { rawValue } }
+    @State private var sheet: Sheet?
     @State private var path = NavigationPath()
 
     var body: some View {
@@ -56,10 +55,14 @@ struct CrowdsHomeView: View {
         .fullScreenCover(isPresented: $showCamera, onDismiss: { model.closeCamera(); Task { await library.reload(); await load() } }) {
             CameraScreen(recorder: model.recorder, queue: model.queue).environmentObject(model)
         }
-        .sheet(isPresented: $showStart, onDismiss: { Task { await load() } }) { StartGroupSheet().environmentObject(model) }
-        .sheet(isPresented: $showJoin, onDismiss: { Task { await load() } }) { JoinSheet().environmentObject(model) }
-        .sheet(isPresented: $showUploads) { UploadsView(queue: queue, author: model.authorName).environmentObject(model) }
-        .sheet(isPresented: $showProfile) { ProfileSheet(showUploads: $showUploads).environmentObject(model) }
+        .sheet(item: $sheet, onDismiss: { Task { await load() } }) { s in
+            switch s {
+            case .start: StartGroupSheet().environmentObject(model)
+            case .join: JoinSheet().environmentObject(model)
+            case .uploads: UploadsView(queue: queue, author: model.authorName).environmentObject(model)
+            case .profile: ProfileSheet(openUploads: { sheet = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { sheet = .uploads } }).environmentObject(model)
+            }
+        }
     }
 
     /// The crowd happening now, or else the most recent one, is shown large.
@@ -69,11 +72,17 @@ struct CrowdsHomeView: View {
 
     private var header: some View {
         HStack {
-            Image("LaunchMark").resizable().scaledToFit().frame(width: 34, height: 34).accessibilityLabel("Crowdography")
+            Image("Wordmark").resizable().scaledToFit().frame(height: 22).accessibilityLabel("Crowdography")   // build 30: the logo only, not a button
             Spacer()
-            Button { showProfile = true } label: {
-                Text(Initials.of(model.authorName)).font(.system(size: 17, weight: .bold)).foregroundStyle(Theme.ink)
-                    .frame(width: 44, height: 44).background(Theme.tan.opacity(0.6), in: Circle())
+            Button { sheet = .profile } label: {
+                HStack(spacing: 5) {
+                    Text(Initials.of(model.authorName)).font(.system(size: 13, weight: .heavy)).foregroundStyle(Theme.ink)
+                        .frame(width: 32, height: 32).background(Theme.tan, in: Circle())
+                    Image(systemName: "chevron.down").font(.system(size: 11, weight: .bold)).foregroundStyle(Theme.ink)
+                }
+                .padding(.leading, 5).padding(.trailing, 10).padding(.vertical, 5)
+                .background(Theme.tan.opacity(0.4), in: Capsule())
+                .contentShape(Capsule())
             }
             .accessibilityLabel("Your profile")
         }
@@ -82,11 +91,11 @@ struct CrowdsHomeView: View {
 
     private var actions: some View {
         HStack(spacing: 12) {
-            Button { showStart = true } label: {
+            Button { sheet = .start } label: {
                 Label("Start a crowd", systemImage: "plus").font(.headline).foregroundStyle(.white)
                     .frame(maxWidth: .infinity).padding(.vertical, 14).background(Theme.red, in: RoundedRectangle(cornerRadius: 14))
             }
-            Button { showJoin = true } label: {
+            Button { sheet = .join } label: {
                 Text("Join with code").font(.headline).foregroundStyle(Theme.ink)
                     .frame(maxWidth: .infinity).padding(.vertical, 14)
                     .overlay(RoundedRectangle(cornerRadius: 14).stroke(Theme.tan, lineWidth: 2))
@@ -95,7 +104,7 @@ struct CrowdsHomeView: View {
     }
 
     private var uploadingBar: some View {
-        Button { showUploads = true } label: {
+        Button { sheet = .uploads } label: {
             HStack(spacing: 10) {
                 ProgressView()
                 Text(queue.pendingCount == 1 ? "1 clip is uploading or being checked" : "\(queue.pendingCount) clips are uploading or being checked").font(.footnote)
@@ -233,19 +242,29 @@ struct CrowdRow: View {
 struct ProfileSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    @Binding var showUploads: Bool
+    var openUploads: () -> Void
     @State private var sharing: Bool?
+    @State private var editingName = false
+    @State private var newName = ""
+    @State private var nameProblem: String?
     @State private var askSignOut = false
     @State private var signOutProblem: String?
 
     var body: some View {
         NavigationStack {
             List {
-                Section { Text(model.authorName ?? "Your account").font(.headline) }
                 Section {
-                    Button { dismiss(); DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showUploads = true } } label: {
-                        Label("Uploads from this phone", systemImage: "arrow.up.circle")
+                    HStack(spacing: 12) {
+                        Text(Initials.of(model.authorName)).font(.title3.weight(.heavy)).frame(width: 52, height: 52).background(Theme.tan, in: Circle())
+                        VStack(alignment: .leading) {
+                            Text(model.authorName ?? "Your account").font(.headline)
+                            Text("This iPhone").font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
+                }
+                Section {
+                    Button { openUploads() } label: { Label("Uploads from this phone", systemImage: "arrow.up.circle") }
+                    Button { newName = model.authorName ?? ""; editingName = true } label: { Label("Change my name", systemImage: "pencil") }
                 }
                 Section {
                     Toggle("Share with others filming nearby", isOn: Binding(get: { sharing ?? false }, set: { on in Task { sharing = try? await model.nearbySharing(set: on) } }))
@@ -260,6 +279,14 @@ struct ProfileSheet: View {
             .navigationTitle("Profile")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { sharing = try? await model.nearbySharing() }
+            .alert("Your name", isPresented: $editingName) {
+                TextField("Full name", text: $newName).textContentType(.name)
+                Button("Save") { Task { nameProblem = await model.renameAccount(newName.trimmingCharacters(in: .whitespaces)) } }
+                Button("Cancel", role: .cancel) {}
+            } message: { Text("It shows on every clip you film, for everyone in your crowds.") }
+            .alert("Can't change the name", isPresented: Binding(get: { nameProblem != nil }, set: { if !$0 { nameProblem = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: { Text(nameProblem ?? "") }
             .confirmationDialog("Sign out of Crowdography on this phone?", isPresented: $askSignOut, titleVisibility: .visible) {
                 Button("Sign out", role: .destructive) { Task { signOutProblem = await model.signOut(); if signOutProblem == nil { dismiss() } } }
                 Button("Cancel", role: .cancel) {}

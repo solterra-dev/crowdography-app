@@ -185,6 +185,16 @@ final class AppModel: ObservableObject {
         } catch { return error.localizedDescription }
     }
 
+    /// Build 30: change the name from the profile menu, staying on the same screen.
+    func renameAccount(_ name: String) async -> String? {
+        guard let deviceId, let key else { return "This phone is not ready yet. Close the app and open it again." }
+        do {
+            let r = try await APIClient.shared.postSigned("/v1/accounts/profile", ["full_name": name], deviceId: deviceId, key: key).body
+            authorName = r["name"] as? String ?? name
+            return nil
+        } catch { return error.localizedDescription }
+    }
+
     func appBecameActive() { queue.kick() }
 
     /// Join a host's gathering with the 8-character code. Filming without one works anywhere, anytime (Jeff 2026-11-15).

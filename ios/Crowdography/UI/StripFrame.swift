@@ -38,6 +38,8 @@ struct StripFrame: View {
     let clip: GroupClip
     let momentMs: Int?
     var width: CGFloat = 80
+    /// Build 30: a fixed height for an upright tile (the frame fills it); nil keeps the 16:9 box.
+    var height: CGFloat? = nil
     @State private var sheet: CGImage?
     @State private var sheetKey = ""
 
@@ -48,13 +50,14 @@ struct StripFrame: View {
         return ZStack {
             Color.black.opacity(0.85)
             if sheetKey == key, let sheet, let frame = sheet.cropping(to: StripLayout.cellRect(cell: at.cell, sheetSize: CGSize(width: sheet.width, height: sheet.height))) {
-                Image(decorative: frame, scale: 1).resizable().scaledToFit()
+                if height != nil { Image(decorative: frame, scale: 1).resizable().scaledToFill() }
+                else { Image(decorative: frame, scale: 1).resizable().scaledToFit() }
             } else {
                 Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.secondary)
             }
         }
-        .frame(width: width, height: width * 9 / 16)
-        .clipShape(RoundedRectangle(cornerRadius: 4))
+        .frame(width: width, height: height ?? width * 9 / 16)
+        .clipShape(RoundedRectangle(cornerRadius: height != nil ? 10 : 4))
         .task(id: key) {
             guard let url else { return }
             if let c = StripStore.shared.cached(key) { sheet = c; sheetKey = key; return }

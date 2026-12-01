@@ -133,34 +133,19 @@ struct CrowdTimelineView: View {
         }
     }
 
-    /// One big picture and up to two small ones stacked beside it, as in Azel's design.
-    @ViewBuilder private func thumbs(_ m: CrowdMoment) -> some View {
-        let shown = Array(m.clips.prefix(3))
-        if shown.count == 1 {
-            thumb(shown[0]).frame(height: 190)
-        } else {
+    /// Build 30 (preview v1, approved by Jeff 2026-12-01): every clip of the moment in one row, each in its own shape;
+    /// swipe sideways when there are more.
+    private func thumbs(_ m: CrowdMoment) -> some View {
+        ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
-                thumb(shown[0])
-                VStack(spacing: 6) { ForEach(shown.dropFirst()) { thumb($0) } }
-                    .frame(width: 140)
-            }
-            .frame(height: 220)
-        }
-    }
-
-    private func thumb(_ c: GroupClip) -> some View {
-        Button { open = OpenClip(id: c.id) } label: {
-            ClipThumb(clip: c, second: min(2, c.seconds)).frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipShape(RoundedRectangle(cornerRadius: 16))
-                .overlay(alignment: .bottomLeading) {
-                    if c.isVideo {
-                        Text(c.lengthLabel).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white)
-                            .padding(.horizontal, 6).padding(.vertical, 2).background(.black.opacity(0.55), in: Capsule()).padding(8)
-                    }
+                ForEach(m.clips) { c in
+                    Button { open = OpenClip(id: c.id) } label: { ShapedClipThumb(clip: c, height: 170) }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(c.isVideo ? "Video" : "Photo") by \(c.filmedBy ?? "someone"), \(timeLabel(c.startMs))")
                 }
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(c.isVideo ? "Video" : "Photo") by \(c.filmedBy ?? "someone"), \(timeLabel(c.startMs))")
+        .frame(height: 170)
     }
 
     private var mapTab: some View {

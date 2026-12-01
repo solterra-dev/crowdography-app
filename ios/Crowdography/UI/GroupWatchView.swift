@@ -122,7 +122,7 @@ struct GroupWatchView: View {
     @State private var picking = false
     @State private var picked: [String] = []
     @State private var booth: BoothStart?
-    @State private var showMap = true
+    @State private var showMap = false
 
     struct BoothStart: Identifiable { let id = UUID(); let clips: [GroupClip]; let at: Int }
 
@@ -134,11 +134,28 @@ struct GroupWatchView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // Build 30 (preview v1 screen 5, approved by Jeff 2026-12-01): the clip big in its own shape with a small map
+            // in the corner that follows the video; every angle at the same second in one row under it; tap to switch.
             screen
+                .overlay(alignment: .topTrailing) {
+                    if hasMap && !showMap {
+                        Button { showMap = true } label: {
+                            GroupMapView(playback: playback).allowsHitTesting(false)
+                                .frame(width: 104, height: 104).clipShape(RoundedRectangle(cornerRadius: 12))
+                                .overlay(RoundedRectangle(cornerRadius: 12).stroke(.white, lineWidth: 2))
+                        }
+                        .padding(8).accessibilityLabel("Open the map")
+                    }
+                }
             info
-            if showMap && playback.clips.contains(where: { $0.isVideo && ($0.lat != nil || $0.pathURL != nil) }) {
-                GroupMapView(playback: playback).frame(height: 210)
+            if showMap && hasMap {
+                GroupMapView(playback: playback).frame(height: 230)
+                    .overlay(alignment: .topTrailing) {
+                        Button { showMap = false } label: { Image(systemName: "xmark.circle.fill").font(.title2).symbolRenderingMode(.palette).foregroundStyle(.white, .black.opacity(0.6)) }
+                            .padding(8).accessibilityLabel("Close the map")
+                    }
             }
+            sameTimeRow
             List {
                 if let p = playback.problem { Text(p).font(.footnote).foregroundStyle(.orange) }
                 if playback.loaded && playback.clips.isEmpty && playback.problem == nil {
@@ -151,12 +168,9 @@ struct GroupWatchView: View {
                 // Build 29 (Jeff 2026-12-01): everything filmed at the same time as this clip first, each with its
                 // one-a-second preview at the moment being watched; the rest of the crowd after.
                 let same = sameTime
-                if !same.isEmpty {
-                    Section("Filmed at the same time") { ForEach(same) { row($0) } }
-                }
-                let others = playback.clips.filter { c in !same.contains(where: { $0.id == c.id }) }
+                let others = picking ? playback.clips : playback.clips.filter { c in !same.contains(where: { $0.id == c.id }) }
                 if !others.isEmpty {
-                    Section(same.isEmpty ? "Every angle" : "Rest of the crowd") { ForEach(others) { row($0) } }
+                    Section(picking ? "Every angle" : (same.isEmpty ? "Every angle" : "Rest of the crowd")) { ForEach(others) { row($0) } }
                 }
             }
             .listStyle(.plain)
@@ -219,7 +233,37 @@ struct GroupWatchView: View {
                     .background(.ultraThinMaterial, in: Capsule()).frame(maxHeight: .infinity, alignment: .top).padding(.top, 8)
             }
         }
-        .aspectRatio(16 / 9, contentMode: .fit)
+        .frame(maxWidth: .infinity).frame(height: UIScreen.main.bounds.height * 0.46)   // build 30: room for an upright clip
+    }
+
+    private var hasMap: Bool { playback.clips.contains(where: { $0.isVideo && ($0.lat != nil || $0.pathURL != nil) }) }
+
+    /// Every angle filmed at the same time as the clip being watched, each showing its frame at this very second.
+    @ViewBuilder private var sameTimeRow: some View {
+        let same = sameTime
+        if same.count > 1 && !picking {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Filmed at the same time").font(.subheadline.weight(.semibold)).padding(.horizontal)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(same) { c in
+                            let isCurrent = playback.current?.id == c.id
+                            Button { Task { await playback.select(c) } } label: {
+                                StripFrame(clip: c, momentMs: playback.momentMs, width: 62, height: 110)
+                                    .overlay(RoundedRectangle(cornerRadius: 10).stroke(isCurrent ? Color.white : Color.clear, lineWidth: 2))
+                                    .overlay(alignment: .bottomTrailing) {
+                                        Text(Initials.of(c.filmedBy)).font(.system(size: 8, weight: .heavy)).foregroundStyle(.white)
+                                            .frame(width: 18, height: 18).background(Theme.red, in: Circle()).overlay(Circle().stroke(.white, lineWidth: 1.5)).padding(4)
+                                    }
+                            }
+                            .accessibilityLabel("Switch to \(c.filmedBy ?? "this angle")")
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+            }
+            .padding(.vertical, 8)
+        }
     }
 
     private var info: some View {
