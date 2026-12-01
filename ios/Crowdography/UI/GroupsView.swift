@@ -21,12 +21,6 @@ struct GroupsView: View {
                 } footer: {
                     Text("Everyone in a group can watch every angle the group films, lined up to the same moment, with the name of who filmed it.")
                 }
-                if let name = model.gatheringName {
-                    Section("Filming into") {
-                        Text(name)
-                        Button("Stop filming into this group", role: .destructive) { model.leaveGathering() }
-                    }
-                }
                 Section {
                     Toggle("Share with others filming nearby", isOn: Binding(get: { sharing ?? false }, set: { on in Task { await setSharing(on) } }))
                         .disabled(sharing == nil)
@@ -84,7 +78,7 @@ struct GroupsView: View {
     }
 }
 
-/// Start a group where you are now, and share its code with the people filming.
+/// Start a group and share its code with the people filming. No area limit (Jeff 2026-11-30).
 struct StartGroupSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
@@ -116,7 +110,7 @@ struct StartGroupSheet: View {
                             ForEach([1, 2, 4, 8, 12, 24], id: \.self) { Text("\($0) \($0 == 1 ? "hour" : "hours")").tag($0) }
                         }
                     } footer: {
-                        Text("The group covers about 3 miles around where you are now. Footage filmed farther away or after it ends is not added.")
+                        Text("Anyone with the code can film into it from anywhere until it ends.")
                     }
                     if let problem { Section { Text(problem).font(.footnote).foregroundStyle(.orange) } }
                     Section {

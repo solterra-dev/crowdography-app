@@ -19,6 +19,8 @@ final class AppModel: ObservableObject {
     /// The group new footage is filmed into, or nil to film anywhere.
     @Published private(set) var currentGroupId: String?
     @Published private(set) var hostSeesOriginals = false
+    /// When the current group ends; at that time the app switches back to your footage only (Jeff 2026-11-30).
+    @Published private(set) var currentGroupEndsAt: Date?
     @Published var notice: String?
 
     let location = LocationProvider()
@@ -194,6 +196,7 @@ final class AppModel: ObservableObject {
             gatheringName = r["gathering_name"] as? String
             currentGroupId = gid
             hostSeesOriginals = r["host_sees_originals"] as? Bool ?? false
+            currentGroupEndsAt = (r["ends_at"] as? String).flatMap(FootageItem.parseTime)
             notice = r["notice"] as? String
             recorder.gatheringChanged(gid, name: gatheringName)
         } catch {
@@ -205,7 +208,16 @@ final class AppModel: ObservableObject {
         gatheringName = nil
         currentGroupId = nil
         hostSeesOriginals = false
+        currentGroupEndsAt = nil
         recorder.gatheringChanged(nil, name: nil)
+    }
+
+    /// Jeff 2026-11-30: when the group you film into ends, switch back to your footage only and say so. Never during a
+    /// recording: the pieces of one recording stay together, and the server accepts a recording that began inside the group's time.
+    func checkGroupEnded() {
+        guard let end = currentGroupEndsAt, end <= Date(), !recorder.isRecording, let name = gatheringName else { return }
+        leaveGathering()
+        notice = "\(name) ended. Now filming your footage only."
     }
 
     // MARK: groups (Jeff 2026-11-26: a group code, then every angle of the same moment)
@@ -224,13 +236,14 @@ final class AppModel: ObservableObject {
             throw APIError(status: 0, code: "no_group", message: "Chronum did not confirm the group. Try again.")
         }
         gatheringName = name; currentGroupId = gid; hostSeesOriginals = false; notice = nil
+        currentGroupEndsAt = Date().addingTimeInterval(Double(hours) * 3600)
         recorder.gatheringChanged(gid, name: name)
         return StartedGroup(id: gid, name: name, code: code)
     }
 
     /// Films into one of your groups from now on.
     func useGroup(_ g: GroupSummary) {
-        gatheringName = g.name; currentGroupId = g.id; hostSeesOriginals = !g.isHost
+        gatheringName = g.name; currentGroupId = g.id; hostSeesOriginals = !g.isHost; currentGroupEndsAt = g.endsAt
         recorder.gatheringChanged(g.id, name: g.name)
     }
 

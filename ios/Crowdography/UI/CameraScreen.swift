@@ -4,7 +4,7 @@ struct CameraScreen: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject var recorder: Recorder
     @ObservedObject var queue: UploadQueue
-    @State private var showJoin = false
+    @State private var showPicker = false
     @State private var showUploads = false
     @State private var startProblem: String?
     @Environment(\.dismiss) private var dismiss
@@ -12,8 +12,9 @@ struct CameraScreen: View {
     var body: some View {
         ZStack {
             CameraPreview(session: recorder.camera.session).ignoresSafeArea()
-            VStack {
+            VStack(spacing: 10) {
                 topBar
+                filmingIntoBar
                 Spacer()
                 if let p = startProblem { banner(p) }
                 if let p = recorder.problem { banner(p) }
@@ -23,7 +24,10 @@ struct CameraScreen: View {
             .padding()
         }
         .task { startProblem = await model.startCamera() }   // the camera starts when this screen opens, not when the app does
-        .sheet(isPresented: $showJoin) { JoinSheet().environmentObject(model) }
+        .sheet(isPresented: $showPicker) { GroupPickerSheet().environmentObject(model) }
+        .onReceive(Timer.publish(every: 15, on: .main, in: .common).autoconnect()) { _ in model.checkGroupEnded() }
+        .onChange(of: recorder.isRecording) { _, on in if !on { model.checkGroupEnded() } }
+        .onAppear { model.checkGroupEnded() }
         .sheet(isPresented: $showUploads) { UploadsView(queue: queue, author: model.authorName).environmentObject(model) }
     }
 
@@ -35,16 +39,12 @@ struct CameraScreen: View {
             }
             .disabled(recorder.isRecording)   // stop filming before leaving the camera
             .accessibilityLabel("Close the camera")
-            Button { showJoin = true } label: {
-                Label(model.gatheringName ?? "Filming anywhere", systemImage: model.gatheringName == nil ? "globe" : "person.3")
-                    .font(.subheadline.weight(.semibold)).lineLimit(1)
-                    .padding(.horizontal, 12).padding(.vertical, 8).background(.ultraThinMaterial, in: Capsule())
-            }
             Spacer()
             if recorder.isRecording, let start = recorder.pieceStartedAt {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                    Text("Piece \(recorder.pieceNo) · \(Self.clock(ctx.date.timeIntervalSince(start)))")
-                        .font(.subheadline.monospacedDigit()).padding(.horizontal, 12).padding(.vertical, 8)
+                    // Jeff 2026-11-30: the recording timer says where this footage is going.
+                    Text(([recorder.pieceNo > 1 ? "Part \(recorder.pieceNo)" : nil, Self.clock(ctx.date.timeIntervalSince(start)), model.gatheringName ?? "Your footage only"] as [String?]).compactMap { $0 }.joined(separator: " · "))
+                        .font(.subheadline.monospacedDigit()).lineLimit(1).padding(.horizontal, 12).padding(.vertical, 8)
                         .background(Color.red.opacity(0.85), in: Capsule())
                 }
             }
@@ -54,6 +54,33 @@ struct CameraScreen: View {
                     .padding(.horizontal, 12).padding(.vertical, 8).background(.ultraThinMaterial, in: Capsule())
             }
         }
+    }
+
+    /// Jeff 2026-11-30: always says what you are filming into. Purple with the group's name and end time, or gray for your
+    /// footage only. Tap it to change; it cannot be changed during a recording, so a recording stays in one place.
+    private var filmingIntoBar: some View {
+        let inGroup = model.gatheringName != nil
+        return Button { showPicker = true } label: {
+            HStack(spacing: 10) {
+                Image(systemName: inGroup ? "person.3.fill" : "person.fill").font(.body)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Filming into").font(.caption2).opacity(0.85)
+                    Text(model.gatheringName ?? "Your footage only").font(.headline).lineLimit(1)
+                }
+                Spacer(minLength: 8)
+                if inGroup, let end = model.currentGroupEndsAt {
+                    Text("ends " + end.formatted(date: Calendar.current.isDateInToday(end) ? .omitted : .abbreviated, time: .shortened))
+                        .font(.caption).opacity(0.85)
+                }
+                Image(systemName: "chevron.down").font(.subheadline.weight(.semibold))
+            }
+            .foregroundStyle(inGroup ? Color.white : Color.black)
+            .padding(.horizontal, 14).padding(.vertical, 10)
+            .frame(maxWidth: .infinity)
+            .background(inGroup ? Color(red: 0.325, green: 0.290, blue: 0.718) : Color(red: 0.827, green: 0.820, blue: 0.780), in: RoundedRectangle(cornerRadius: 12))
+        }
+        .disabled(recorder.isRecording)
+        .accessibilityLabel(inGroup ? "Filming into \(model.gatheringName ?? ""). Change" : "Filming into your footage only. Change")
     }
 
     private var bottomBar: some View {
