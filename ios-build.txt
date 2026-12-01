@@ -1,157 +1,311 @@
-commit d376664ae2f95f709f0156599057a4d43d74f692  Xcode 26.6  result failure  Tue Dec  1 16:07:36 UTC 2026
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CrowdsHomeView.swift:141:94: error: value of type 'some ShapeStyle' has no member 'ignoresSafeArea'
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CrowdsHomeView.swift:141:118: error: cannot infer contextual base in reference to member 'bottom'
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift:36:63: error: 'async' call in an autoclosure that does not support concurrency
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift:64:65: error: 'async' call in an autoclosure that does not support concurrency
+commit 3ffb04eb3b0f222e0423962a33f5050ad13ccd68  Xcode 26.6  result failure  Tue Dec  1 16:16:28 UTC 2026
+Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' started.
+Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' passed (0.017 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' started.
+Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' passed (0.015 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' started.
+Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' passed (0.002 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.035 (0.038) seconds
+Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testInitials]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testInitials]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' passed (0.009 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' started.
+Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' passed (0.016 seconds).
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.047 (9.559) seconds
+Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' started.
+Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' passed (0.002 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.004) seconds
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' started.
+/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyTests/ClipTitleTests.swift:20: error: -[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne] : XCTAssertEqual failed: ("Nov 29 · 3 min 4 s · Crowd: Trip home") is not equal to ("Nov 29 · 3 min 4 s · Group: Trip home")
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' failed (13.551 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' started.
+Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' started.
+Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' started.
+/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyTests/ClipTitleTests.swift:32: error: -[CrowdographyTests.ClipTitleTests testProblemInPlainWords] : XCTAssertEqual failed: ("Not verified: it was filmed outside the crowd's area.") is not equal to ("Not verified: it was filmed outside the group's area.")
+Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' failed (0.096 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' started.
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' started.
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' passed (0.002 seconds).
+	 Executed 6 tests, with 2 failures (0 unexpected) in 13.656 (13.662) seconds
+Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (1.039) seconds
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.017 (0.023) seconds
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.044) seconds
+Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.025) seconds
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.005 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.039) seconds
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' started.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.001 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.435 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.001 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.438 (0.440) seconds
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.293 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.299 (0.380) seconds
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' started.
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' started.
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.007 seconds).
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' started.
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' started.
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (3.285 seconds).
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' started.
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.032 seconds).
+Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' started.
+Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' started.
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.007 seconds).
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.184 seconds).
+	 Executed 9 tests, with 0 failures (0 unexpected) in 3.522 (4.670) seconds
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.020 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.026 (0.029) seconds
+	 Executed 70 tests, with 2 failures (0 unexpected) in 18.066 (30.566) seconds
+	 Executed 70 tests, with 2 failures (0 unexpected) in 18.066 (30.715) seconds
 ** TEST FAILED **
 ---
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraPreview.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraScreen.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/CaptureJob.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/CaptureKey.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/ClipNamer.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/ClipTitle.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/ClockCheck.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Config.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/CopyMaker.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/CrowdMoments.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 Compiling\ LoginName.swift,\ MotionLevel.swift,\ MultiviewView.swift,\ NameView.swift,\ PasswordRule.swift,\ PathRecorder.swift,\ PersonName.swift,\ PhotoLibrarySaver.swift,\ Recorder.swift,\ RootView.swift,\ SignInView.swift,\ Statement.swift,\ StripFrame.swift,\ Theme.swift,\ TimeZoneBook.swift,\ UploadQueue.swift,\ UploadsView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/LoginName.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/MotionLevel.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/MultiviewView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/NameView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PasswordRule.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PathRecorder.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PersonName.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PhotoLibrarySaver.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/Recorder.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/RootView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/SignInView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Statement.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/StripFrame.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/TimeZoneBook.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/UploadQueue.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/UploadsView.swift /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Crowdography' from project 'Crowdography')
-Failed frontend command:
-/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -c /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/APIClient.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/App/AppModel.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/BackgroundUploader.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/BackgroundWork.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/CameraController.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/CameraControls.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraControlsView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraOverlays.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/CameraPath.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraPreview.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CameraScreen.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/CaptureJob.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/CaptureKey.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/ClipNamer.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/ClipTitle.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/ClockCheck.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Config.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/CopyMaker.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/CrowdMoments.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CrowdTimelineView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/App/CrowdographyApp.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CrowdsHomeView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/DeviceRegistrar.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/ExceptionGuard.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Footage/FootageItem.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Footage/FootageLibrary.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Footage/FootageSections.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/FootageViewer.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/GroupMapView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/GroupModels.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/GroupPickerSheet.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/GroupWatchView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/GroupsView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Hex.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/HomeView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/JoinSheet.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Keychain.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/LocationProvider.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/LoginName.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/MotionLevel.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/MultiviewView.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/NameView.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PasswordRule.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PathRecorder.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PersonName.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PhotoLibrarySaver.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/Recorder.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/RootView.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/SignInView.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Statement.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/StripFrame.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/TimeZoneBook.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/UploadQueue.swift -primary-file /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/UploadsView.swift -primary-file /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/GeneratedAssetSymbols.swift -supplementary-output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/supplementaryOutputs-3 -target arm64-apple-ios17.0-simulator -module-can-import-version DeveloperToolsSupport 23.40.26 23.40.26 -module-can-import-version FoundationModels 1.5.2 0 -disable-cross-import-overlay-search -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import AVKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk/System/Library/Frameworks/AVKit.framework/Modules/AVKit.swiftcrossimport/SwiftUI.swiftoverlay -swift-module-cross-import MapKit /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator.sdk/System/Library/Frameworks/MapKit.framework/Modules/MapKit.swiftcrossimport/SwiftUI.swiftoverlay -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libFoundationModelsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#FoundationModelsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libObservationMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#ObservationMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libPreviewsMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#PreviewsMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libSwiftUIMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#SwiftUIMacros -load-resolved-plugin /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib/swift/host/plugins/libTipKitMacros.dylib\#/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/bin/swift-plugin-server\#TipKitMacros -disable-implicit-swift-modules -Xcc -fno-implicit-modules -Xcc -fno-implicit-module-maps -explicit-swift-module-map-file /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography-dependencies-1.json -debug-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography.swiftmodule -Xllvm -aarch64-use-tbi -enable-objc-interop -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -I /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator -no-color-diagnostics -Xcc -fno-color-diagnostics -enable-testing -g -debug-info-format\=dwarf -dwarf-version\=4 -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -swift-version 5 -Onone -D DEBUG -serialize-debugging-options -const-gather-protocols-file /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography_const_extract_protocols.json -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -empty-abi-descriptor -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -working-directory -Xcc /Users/runner/work/crowdography-app/crowdography-app/ios -enable-anonymous-context-mangled-names -file-compilation-dir /Users/runner/work/crowdography-app/crowdography-app/ios -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/swift-overrides.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources -Xcc -DDEBUG\=1 -import-objc-header /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography-primary-Bridging-header.pch -no-auto-bridging-header-chaining -module-name Crowdography -frontend-parseable-output -disable-clang-spi -clang-target arm64-apple-ios26.5-simulator -target-sdk-version 26.5 -target-sdk-name iphonesimulator26.5 -in-process-plugin-server-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/libSwiftInProcPluginServer.dylib -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/LoginName.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/MotionLevel.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/MultiviewView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/NameView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PasswordRule.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PathRecorder.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PersonName.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PhotoLibrarySaver.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Recorder.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/RootView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/SignInView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Statement.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/StripFrame.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Theme.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/TimeZoneBook.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/UploadQueue.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/UploadsView.o -o /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/GeneratedAssetSymbols.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/LoginName.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/MotionLevel.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/MultiviewView.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/NameView.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PasswordRule.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PathRecorder.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PersonName.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/PhotoLibrarySaver.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Recorder.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/RootView.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/SignInView.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Statement.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/StripFrame.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Theme.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/TimeZoneBook.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/UploadQueue.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/UploadsView.o -index-unit-output-path /Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/GeneratedAssetSymbols.o -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Index.noindex/DataStore -index-system-modules
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/LoginName.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/MotionLevel.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/MultiviewView.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/NameView.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PasswordRule.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PathRecorder.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PersonName.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PhotoLibrarySaver.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/Recorder.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/RootView.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/SignInView.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Statement.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/StripFrame.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift:36:63: error: 'async' call in an autoclosure that does not support concurrency
-            let sheet = StripStore.shared.cached(k) ?? (await StripStore.shared.load(k, from: strip))
-                                                              ^
-/Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift:64:65: error: 'async' call in an autoclosure that does not support concurrency
-            let sheet = StripStore.shared.cached(key) ?? (await StripStore.shared.load(key, from: clip.stripURLs[at.strip]))
-                                                                ^
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/TimeZoneBook.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/UploadQueue.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/UploadsView.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftCompile normal arm64 /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    
-
-SwiftDriverJobDiscovery normal arm64 Emitting module for Crowdography (in target 'Crowdography' from project 'Crowdography')
-
-SwiftDriver\ Compilation\ Requirements Crowdography normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Crowdography' from project 'Crowdography')
-    cd /Users/runner/work/crowdography-app/crowdography-app/ios
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Crowdography -Onone @/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator -F /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache -output-file-map /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/Library/Developer/Xcode/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-generated-files.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-own-target-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Crowdography-project-headers.hmap -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/arm64 -Xcc -I/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/Objects-normal/arm64/Crowdography-Swift.h -import-objc-header /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Support/Crowdography-Bridging-Header.h -working-directory /Users/runner/work/crowdography-app/crowdography-app/ios -experimental-emit-module-separately -disable-cmo
-
+Test Suite 'ClipTitleTests' failed at 2026-12-01 16:14:51.866.
+	 Executed 6 tests, with 2 failures (0 unexpected) in 13.656 (13.662) seconds
+Test Suite 'CrowdTimelineTests' started at 2026-12-01 16:14:51.867.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' started.
+Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' passed (0.001 seconds).
+Test Suite 'CrowdTimelineTests' passed at 2026-12-01 16:14:52.905.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (1.039) seconds
+Test Suite 'FootageByDayAndPlaceTests' started at 2026-12-01 16:14:52.906.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' started.
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.001 seconds).
+Test Suite 'FootageByDayAndPlaceTests' passed at 2026-12-01 16:14:52.929.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.017 (0.023) seconds
+Test Suite 'FootageItemTests' started at 2026-12-01 16:14:52.929.
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' started.
+Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.001 seconds).
+Test Suite 'FootageItemTests' passed at 2026-12-01 16:14:52.973.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.007 (0.044) seconds
+Test Suite 'GroupTimelineTests' started at 2026-12-01 16:14:53.000.
+Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' started.
+Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' passed (0.001 seconds).
+Test Suite 'GroupTimelineTests' passed at 2026-12-01 16:14:53.024.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.005 (0.025) seconds
+Test Suite 'LoginNameTests' started at 2026-12-01 16:14:53.025.
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' started.
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.005 seconds).
+Test Suite 'LoginNameTests' passed at 2026-12-01 16:14:53.063.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.007 (0.039) seconds
+Test Suite 'MotionLevelTests' started at 2026-12-01 16:14:53.063.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' started.
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.001 seconds).
+Test Suite 'MotionLevelTests' passed at 2026-12-01 16:14:53.064.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PasswordRuleTests' started at 2026-12-01 16:14:53.065.
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.435 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' started.
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.001 seconds).
+Test Suite 'PasswordRuleTests' passed at 2026-12-01 16:14:53.504.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.438 (0.440) seconds
+Test Suite 'PersonNameTests' started at 2026-12-01 16:14:53.505.
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' started.
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.293 seconds).
+Test Suite 'PersonNameTests' passed at 2026-12-01 16:14:53.885.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.299 (0.380) seconds
+Test Suite 'StatementTests' started at 2026-12-01 16:14:53.885.
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' started.
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' started.
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.007 seconds).
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' started.
+Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' started.
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (3.285 seconds).
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' started.
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.032 seconds).
+Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' started.
+Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' started.
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.007 seconds).
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.184 seconds).
+Test Suite 'StatementTests' passed at 2026-12-01 16:14:58.555.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 3.522 (4.670) seconds
+Test Suite 'ViewingCopyTests' started at 2026-12-01 16:14:58.556.
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.020 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
+Test Suite 'ViewingCopyTests' passed at 2026-12-01 16:14:58.584.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.026 (0.029) seconds
+Test Suite 'CrowdographyTests.xctest' failed at 2026-12-01 16:14:58.584.
+	 Executed 70 tests, with 2 failures (0 unexpected) in 18.066 (30.566) seconds
+Test Suite 'All tests' failed at 2026-12-01 16:14:58.730.
+	 Executed 70 tests, with 2 failures (0 unexpected) in 18.066 (30.715) seconds
+2026-12-01 16:16:13.670 xcodebuild[1420:8035] [MT] IDETestOperationsObserverDebug: 373.740 elapsed -- Testing started completed.
+2026-12-01 16:16:13.670 xcodebuild[1420:8035] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-01 16:16:13.672 xcodebuild[1420:8035] [MT] IDETestOperationsObserverDebug: 373.740 sec, +373.740 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.01_16-07-00-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.01_16-09-16-+0000.xcresult
 
-Testing failed:
-	Value of type 'some ShapeStyle' has no member 'ignoresSafeArea'
-	Cannot infer contextual base in reference to member 'bottom'
-	'async' call in an autoclosure that does not support concurrency
-	'async' call in an autoclosure that does not support concurrency
-	Testing cancelled because the build failed.
+Failing tests:
+	ClipTitleTests.testDetailShowsDateLengthAndGroupButNoPartOne()
+	ClipTitleTests.testProblemInPlainWords()
 
 ** TEST FAILED **
 
-
-The following build commands failed:
-	SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/CrowdsHomeView.swift (in target 'Crowdography' from project 'Crowdography')
-	SwiftCompile normal arm64 Compiling\ LoginName.swift,\ MotionLevel.swift,\ MultiviewView.swift,\ NameView.swift,\ PasswordRule.swift,\ PathRecorder.swift,\ PersonName.swift,\ PhotoLibrarySaver.swift,\ Recorder.swift,\ RootView.swift,\ SignInView.swift,\ Statement.swift,\ StripFrame.swift,\ Theme.swift,\ TimeZoneBook.swift,\ UploadQueue.swift,\ UploadsView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/LoginName.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/MotionLevel.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/MultiviewView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/NameView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PasswordRule.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PathRecorder.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/PersonName.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/PhotoLibrarySaver.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Capture/Recorder.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/RootView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/SignInView.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/Statement.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/StripFrame.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Core/TimeZoneBook.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/Upload/UploadQueue.swift /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/UploadsView.swift /Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Build/Intermediates.noindex/Crowdography.build/Debug-iphonesimulator/Crowdography.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Crowdography' from project 'Crowdography')
-	SwiftCompile normal arm64 /Users/runner/work/crowdography-app/crowdography-app/ios/Crowdography/UI/Theme.swift (in target 'Crowdography' from project 'Crowdography')
-	Testing project Crowdography with scheme Crowdography
-(4 failures)
+Testing started
