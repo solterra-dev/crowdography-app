@@ -7,6 +7,8 @@ struct CameraControlsView: View {
     @ObservedObject var controls: CameraControls
     let camera: CameraController
     let recording: Bool
+    /// Photo mode shows the photo size; video mode shows 1080p or 4K.
+    var photoMode = false
     enum Panel { case none, brightness, manual }
     @State private var panel: Panel = .none
     @State private var switching = false
@@ -61,6 +63,24 @@ struct CameraControlsView: View {
                 }
             }
             .disabled(recording || switching)
+            if photoMode {
+                if controls.photoSizes.count > 1, let size = controls.photoSize {
+                    tool(size.label, "photo") {
+                        let all = controls.photoSizes
+                        let i = all.firstIndex(of: size) ?? 0
+                        controls.photoSize = all[(i + 1) % all.count]; controls.saveChoices()
+                    }
+                }
+            } else if controls.can4K {
+                tool(controls.videoQuality.label, "film") {
+                    guard !switching else { return }
+                    switching = true
+                    let next: CameraControls.VideoQuality = controls.videoQuality == .uhd4K ? .hd1080 : .uhd4K
+                    controls.videoQuality = next; controls.saveChoices()
+                    Task { await camera.setVideoQuality(next); switching = false }
+                }
+                .disabled(recording || switching)
+            }
             tool("Brightness", "sun.max", on: panel == .brightness || controls.brightness != 0) { panel = panel == .brightness ? .none : .brightness }
                 .disabled(controls.manual)
             tool("Manual", "slider.horizontal.3", on: controls.manual) {

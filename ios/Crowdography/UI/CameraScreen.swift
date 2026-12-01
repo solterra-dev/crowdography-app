@@ -105,7 +105,7 @@ struct CameraScreen: View {
 
     private var bottomBar: some View {
         VStack(spacing: 16) {
-            CameraControlsView(controls: recorder.camera.controls, camera: recorder.camera, recording: recorder.isRecording)
+            CameraControlsView(controls: recorder.camera.controls, camera: recorder.camera, recording: recorder.isRecording, photoMode: recorder.mode == .photo)
             Picker("Mode", selection: $recorder.mode) {
                 Text("Video").tag(Recorder.Mode.video)
                 Text("Photo").tag(Recorder.Mode.photo)

@@ -73,6 +73,34 @@ final class CameraController: NSObject {
         return nil
     }
 
+    /// Build 27 (Jeff 2026-11-30): 4K or 1080p, as chosen; and photos may use the largest size this camera can take.
+    private var quality: CameraControls.VideoQuality = CameraControls.savedQuality
+    private func applyPreset() {
+        let want: AVCaptureSession.Preset = quality == .uhd4K ? .hd4K3840x2160 : .hd1920x1080
+        for p in [want, .hd1920x1080, .high] where session.canSetSessionPreset(p) { session.sessionPreset = p; break }
+        let dims = cameraDevice?.activeFormat.supportedMaxPhotoDimensions ?? []
+        if let big = dims.max(by: { Int($0.width) * Int($0.height) < Int($1.width) * Int($1.height) }) { photoOutput.maxPhotoDimensions = big }
+    }
+
+    /// Switches between 4K and 1080p video. Not while recording.
+    func setVideoQuality(_ q: CameraControls.VideoQuality) async {
+        guard !movieOutput.isRecording else { return }
+        await withCheckedContinuation { (c: CheckedContinuation<Void, Never>) in
+            queue.async {
+                self.quality = q
+                try? ExceptionGuard.run {
+                    self.session.beginConfiguration()
+                    defer { self.session.commitConfiguration() }
+                    self.applyPreset()
+                    self.setUpOutputConnections()
+                }
+                try? ExceptionGuard.run { try self.lockFrameRate() }
+                c.resume()
+            }
+        }
+        await deviceChanged()
+    }
+
     /// HEVC for video, and never mirrored: a selfie is saved as the scene really was, like the phone's own camera does.
     private func setUpOutputConnections() {
         if let conn = movieOutput.connection(with: .video) {
@@ -104,8 +132,7 @@ final class CameraController: NSObject {
                         }
                         self.session.addInput(input)
                         self.videoInput = input; self.cameraDevice = new
-                        if self.session.canSetSessionPreset(.hd4K3840x2160) { self.session.sessionPreset = .hd4K3840x2160 }
-                        else if self.session.canSetSessionPreset(.high) { self.session.sessionPreset = .high }
+                        self.applyPreset()
                         self.setUpOutputConnections()
                     }
                     try? ExceptionGuard.run { try self.lockFrameRate() }
@@ -224,14 +251,13 @@ final class CameraController: NSObject {
         if let mic = AVCaptureDevice.default(for: .audio), let micIn = try? AVCaptureDeviceInput(device: mic), session.canAddInput(micIn) {
             session.addInput(micIn)
         }
-        if session.canSetSessionPreset(.hd4K3840x2160) { session.sessionPreset = .hd4K3840x2160 }
-        else if session.canSetSessionPreset(.high) { session.sessionPreset = .high }
 
         guard session.canAddOutput(movieOutput) else { throw CameraError.setupFailed }
         session.addOutput(movieOutput)
         guard session.canAddOutput(photoOutput) else { throw CameraError.setupFailed }
         session.addOutput(photoOutput)
         movieOutput.maxRecordedDuration = CMTime(seconds: Config.maxPieceSeconds, preferredTimescale: 600)
+        applyPreset()
         setUpOutputConnections()
         photoOutput.maxPhotoQualityPrioritization = .quality
         try? ExceptionGuard.run { self.addDataTrack() }   // never stops the camera: without it the separate signed path still has everything
@@ -310,6 +336,7 @@ final class CameraController: NSObject {
 
     @MainActor func capturePhoto() async throws -> Data {
         let angle = captureAngle()   // build 27: the way the phone is held as the shutter fires
+        let size = controls.photoSize   // build 27: the photo size chosen on the camera screen
         return try await withCheckedThrowingContinuation { (c: CheckedContinuation<Data, Error>) in
             queue.async {
                 var registered: Int64?
@@ -319,6 +346,9 @@ final class CameraController: NSObject {
                             ? AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.hevc])
                             : AVCapturePhotoSettings()
                         settings.photoQualityPrioritization = .quality
+                        if let size, size.width <= self.photoOutput.maxPhotoDimensions.width, size.height <= self.photoOutput.maxPhotoDimensions.height {
+                            settings.maxPhotoDimensions = CMVideoDimensions(width: size.width, height: size.height)
+                        }
                         if let conn = self.photoOutput.connection(with: .video), conn.isVideoRotationAngleSupported(angle) { conn.videoRotationAngle = angle }
                         self.handlerLock.lock(); self.photoHandlers[settings.uniqueID] = { c.resume(with: $0) }; self.handlerLock.unlock()
                         registered = settings.uniqueID

@@ -8,6 +8,28 @@ final class CameraControls: ObservableObject {
     struct Stop: Identifiable, Equatable { let factor: CGFloat; let label: String; var id: String { label } }
 
     @Published var lens: CameraController.Lens = .back
+
+    /// Build 27 (Jeff 2026-11-30): video in 1080p or 4K, and the photo size. Both kept on the phone for next time.
+    enum VideoQuality: String { case hd1080, uhd4K
+        var label: String { self == .uhd4K ? "4K" : "1080p" }
+    }
+    struct PhotoSize: Identifiable, Equatable {
+        let width: Int32; let height: Int32
+        var id: String { "\(width)x\(height)" }
+        var megapixels: Int { Int((Double(width) * Double(height) / 1_000_000).rounded()) }
+        var label: String { "\(megapixels) MP" }
+    }
+    @Published var videoQuality: VideoQuality = CameraControls.savedQuality
+    @Published private(set) var can4K = true
+    @Published private(set) var photoSizes: [PhotoSize] = []
+    @Published var photoSize: PhotoSize?
+    static var savedQuality: VideoQuality {
+        VideoQuality(rawValue: UserDefaults.standard.string(forKey: "camera.videoQuality") ?? "") ?? .uhd4K
+    }
+    func saveChoices() {
+        UserDefaults.standard.set(videoQuality.rawValue, forKey: "camera.videoQuality")
+        if let p = photoSize { UserDefaults.standard.set(p.megapixels, forKey: "camera.photoMegapixels") }
+    }
     @Published private(set) var stops: [Stop] = []
     /// The camera's zoom factor right now, and its range on this phone.
     @Published var zoom: CGFloat = 1
@@ -66,6 +88,14 @@ final class CameraControls: ObservableObject {
         canManualFocus = d.isLockingFocusWithCustomLensPositionSupported
         canManualExposure = d.isExposureModeSupported(.custom)
         manual = false; locked = false
+        can4K = d.supportsSessionPreset(.hd4K3840x2160)
+        var seen = Set<String>()
+        photoSizes = d.activeFormat.supportedMaxPhotoDimensions
+            .map { PhotoSize(width: $0.width, height: $0.height) }
+            .sorted { Int($0.width) * Int($0.height) < Int($1.width) * Int($1.height) }
+            .filter { seen.insert(String($0.megapixels)).inserted }
+        let wanted = UserDefaults.standard.integer(forKey: "camera.photoMegapixels")
+        photoSize = photoSizes.last { wanted == 0 || $0.megapixels <= wanted } ?? photoSizes.first
     }
 
     /// 0.5, 1, 2, 2.4, 5: whole numbers without a decimal.

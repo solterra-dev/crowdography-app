@@ -30,3 +30,12 @@ final class CameraControlsTests: XCTestCase {
         XCTAssertFalse(FootageLibrary.wasCancelled(URLError(.notConnectedToInternet)))
     }
 }
+
+final class CameraQualityTests: XCTestCase {
+    func testPhotoSizeLabels() {
+        XCTAssertEqual(CameraControls.PhotoSize(width: 4032, height: 3024).label, "12 MP")
+        XCTAssertEqual(CameraControls.PhotoSize(width: 8064, height: 6048).label, "49 MP")
+        XCTAssertEqual(CameraControls.VideoQuality.uhd4K.label, "4K")
+        XCTAssertEqual(CameraControls.VideoQuality.hd1080.label, "1080p")
+    }
+}
