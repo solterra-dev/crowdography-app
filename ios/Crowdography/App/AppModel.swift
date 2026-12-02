@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import UIKit
 
 /// Everything the screens need: sign-up state, the camera, the upload queue and the current gathering.
 @MainActor
@@ -257,7 +258,31 @@ final class AppModel: ObservableObject {
         recorder.gatheringChanged(g.id, name: g.name)
     }
 
+#if DEBUG
+    /// Simulator tests only. Compiled out of TestFlight and App Store builds (they are Release builds), so no phone can
+    /// skip sign-in this way. Opens the home screen with two sample crowds whose cover is a very tall picture, and no server.
+    private(set) var uiTestCrowds: [GroupSummary]?
+    func startForUITest() {
+        authorName = "Jeff Huxmann"
+        let size = CGSize(width: 900, height: 2400)
+        let img = UIGraphicsImageRenderer(size: size).image { c in UIColor.darkGray.setFill(); c.fill(CGRect(origin: .zero, size: size)) }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("uitest-cover.png")
+        try? img.pngData()?.write(to: url)
+        let iso = ISO8601DateFormatter(), now = Date()
+        func crowd(_ id: String, _ name: String) -> GroupSummary? {
+            GroupSummary(["gathering_id": id, "gathering_name": name, "starts_at": iso.string(from: now.addingTimeInterval(-7200)),
+                          "ends_at": iso.string(from: now.addingTimeInterval(-60)), "phone_count": 2, "clip_count": 3,
+                          "cover": ["photo": url.absoluteString]])
+        }
+        uiTestCrowds = [crowd("t1", "testing co"), crowd("t2", "huxmann flight")].compactMap { $0 }
+        phase = .ready
+    }
+#endif
+
     func myGroups() async throws -> [GroupSummary] {
+#if DEBUG
+        if let c = uiTestCrowds { return c }
+#endif
         guard let deviceId, let key else { throw APIError(status: 0, code: "not_ready", message: notReady) }
         let r = try await APIClient.shared.postSigned("/v1/gatherings/mine", [:], deviceId: deviceId, key: key).body
         return (r["groups"] as? [[String: Any]] ?? []).compactMap(GroupSummary.init)
@@ -286,6 +311,9 @@ final class AppModel: ObservableObject {
 
     /// Whether this account shares with others filming nearby. Off until the person turns it on.
     func nearbySharing(set on: Bool? = nil) async throws -> Bool {
+#if DEBUG
+        if uiTestCrowds != nil { return false }
+#endif
         guard let deviceId, let key else { throw APIError(status: 0, code: "not_ready", message: notReady) }
         var body: [String: Any] = [:]
         if let on { body["nearby"] = on }

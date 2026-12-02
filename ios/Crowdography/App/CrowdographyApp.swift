@@ -27,7 +27,12 @@ struct CrowdographyApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(model)
-                .task { await model.start() }
+                .task {
+#if DEBUG
+                    if ProcessInfo.processInfo.arguments.contains("-uiTestHome") { model.startForUITest(); return }   // simulator tests only
+#endif
+                    await model.start()
+                }
                 .onChange(of: scenePhase) { _, p in
                     if p == .active { model.appBecameActive() }
                     if p == .background { BackgroundWork.appLeftScreen() }   // build 24: keep working off the screen

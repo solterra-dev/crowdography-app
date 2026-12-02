@@ -61,12 +61,26 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.crowdography.app.tests
         GENERATE_INFOPLIST_FILE: YES
+  CrowdographyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CrowdographyUITests
+    dependencies:
+      - target: Crowdography
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.crowdography.app.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Crowdography
 schemes:
   Crowdography:
     build:
       targets:
         Crowdography: all
         CrowdographyTests: [test]
+        CrowdographyUITests: [test]
     test:
       targets:
         - CrowdographyTests
+        - CrowdographyUITests
