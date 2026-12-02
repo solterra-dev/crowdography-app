@@ -1,13 +1,13 @@
-commit 953ca3af189ec0f1ee2e393b8e22feb81e76c174  Xcode 26.6  result failure  Wed Dec  2 02:19:26 UTC 2026
+commit 79e176ba94eae245021685bbaa02d784896e228c  Xcode 26.6  result success  Wed Dec  2 02:28:06 UTC 2026
 Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' started.
-Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testInterruptedRefreshIsNotAProblem]' passed (0.004 seconds).
 Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' started.
-Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' passed (0.006 seconds).
+Test Case '-[CrowdographyTests.CameraControlsTests testSelfiePathLooksTheOtherWay]' passed (0.004 seconds).
 Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' started.
 Test Case '-[CrowdographyTests.CameraControlsTests testZoomAndShutterLabels]' passed (0.001 seconds).
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.015 (0.018) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.009 (0.011) seconds
 Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testCameraDirectionFromOrientation]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testClockReadingUsesTheMiddleOfTheTrip]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' started.
@@ -15,65 +15,65 @@ Test Case '-[CrowdographyTests.CameraPathTests testDataTrackTexts]' passed (0.00
 Test Case '-[CrowdographyTests.CameraPathTests testInitials]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testInitials]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' passed (0.008 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testMapShowsOnlyCamerasFilmingAtTheMoment]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testMovingFastFallsBackToTheDirectionOfTravel]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' passed (0.004 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testPoseBetweenReadings]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' started.
-Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.CameraPathTests testStatementCarriesThePathAndClockOnlyWhenPresent]' passed (0.005 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testThePathFileReadsBack]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' started.
 Test Case '-[CrowdographyTests.CameraPathTests testTimesShowInTheClipsOwnZone]' passed (0.007 seconds).
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.028 (0.348) seconds
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.025 (0.440) seconds
 Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' started.
 Test Case '-[CrowdographyTests.CameraQualityTests testPhotoSizeLabels]' passed (0.001 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsDateLengthAndGroupButNoPartOne]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testDetailShowsPartTwoForALongRecording]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testLengths]' passed (0.000 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' started.
 Test Case '-[CrowdographyTests.ClipTitleTests testProblemInPlainWords]' passed (0.000 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleFallsBackToTown]' passed (0.004 seconds).
 Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' started.
-Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' passed (0.002 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+Test Case '-[CrowdographyTests.ClipTitleTests testTitleUsesLandmarkAndLocalTime]' passed (0.004 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.010 (2.123) seconds
 Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' started.
-Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' passed (0.003 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testAPersonsNameBeatsTheAIsName]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' started.
-Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testClipsFilmedTogetherFormOneMomentNewestFirst]' passed (0.014 seconds).
 Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' started.
-Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.CrowdTimelineTests testInviteSharesTheCodeUntilTheLinkPageIsLive]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' started.
-Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' passed (0.001 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+Test Case '-[CrowdographyTests.CrowdTimelineTests testWrittenNamesAreTidied]' passed (0.002 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.020 (0.022) seconds
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.005 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testCopiesWaitForAVerifiedClipAndPhotosNeedOnlyTheirDirection]' passed (0.332 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testFullLengthPieces]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.045 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testGroupsByDayThenPlace]' passed (0.005 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testMomentsReadLikeGroups]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testPhotosShowOnTheMapNearTheirMoment]' passed (0.095 seconds).
 Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' started.
-Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.055 (0.059) seconds
+Test Case '-[CrowdographyTests.FootageByDayAndPlaceTests testTheDayIsTheDayWhereItWasFilmed]' passed (0.003 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.440 (0.445) seconds
 Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testALinkGoesStaleBeforeTheServerEndsIt]' passed (0.004 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' started.
-Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.FootageItemTests testAnEntryWithoutItsIdOrTimeIsLeftOut]' passed (0.017 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' started.
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAPhotoThatFailedItsCheck]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' started.
 Test Case '-[CrowdographyTests.FootageItemTests testReadsAVideoPiece]' passed (0.002 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.006 (0.075) seconds
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.024 (0.028) seconds
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testNothingLeft]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAGroup]' started.
@@ -83,24 +83,24 @@ Test Case '-[CrowdographyTests.GroupTimelineTests testReadsAnAngle]' passed (0.0
 Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testSwitchesToTheClosestAngleStillRunning]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' started.
-Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.038 seconds).
+Test Case '-[CrowdographyTests.GroupTimelineTests testWhenNothingIsRunningJumpsToTheNextAngleToStart]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' started.
 Test Case '-[CrowdographyTests.GroupTimelineTests testWithoutPlacesTakesTheLongestRunning]' passed (0.001 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.045 (0.055) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.008 (0.023) seconds
 Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testANumberIsNotALoginWhileTextingIsOff]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' started.
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAMobileNumberHoweverItIsTyped]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testReadsAnEmailAddress]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.LoginNameTests testRefusesThingsThatAreNotMobileNumbers]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' started.
-Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.002 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Case '-[CrowdographyTests.LoginNameTests testWhatIsSentAndWhatIsShown]' passed (0.001 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
 Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' started.
-Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.002 seconds).
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.085) seconds
+Test Case '-[CrowdographyTests.MotionLevelTests testHowThePhoneIsHeld]' passed (0.033 seconds).
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.033 (0.033) seconds
 Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testAcceptsLongEnoughPasswords]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' started.
@@ -108,29 +108,29 @@ Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesShortLongAndEmpty]' 
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' started.
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTheEmailAddressItself]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' started.
-Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.000 seconds).
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Case '-[CrowdographyTests.PasswordRuleTests testRefusesTooFewDifferentCharacters]' passed (0.003 seconds).
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.005 (0.336) seconds
 Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.067 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testAcceptsRealNames]' passed (0.006 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' started.
 Test Case '-[CrowdographyTests.PersonNameTests testEightyCharactersIsTheLimit]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testJoinsAccentsTheWayTheServerDoes]' passed (0.363 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.PersonNameTests testRefusesThingsThatAreNotNames]' passed (0.003 seconds).
 Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' started.
-Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.001 seconds).
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.069 (0.070) seconds
+Test Case '-[CrowdographyTests.PersonNameTests testTidiesSpaces]' passed (0.002 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.374 (0.377) seconds
 Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' started.
-Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.StatementTests testAppleCheckClientData]' passed (0.006 seconds).
 Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' started.
-Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.005 seconds).
+Test Case '-[CrowdographyTests.StatementTests testCameraExceptionsBecomeErrorsInsteadOfClosingTheApp]' passed (0.022 seconds).
 Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' started.
 Test Case '-[CrowdographyTests.StatementTests testContinuedPieceNamesThePreviousOne]' passed (0.002 seconds).
 Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' started.
-Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (3.280 seconds).
+Test Case '-[CrowdographyTests.StatementTests testFileHashStreams]' passed (3.116 seconds).
 Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' started.
-Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.007 seconds).
+Test Case '-[CrowdographyTests.StatementTests testNoncesAreOneTimeAndWellFormed]' passed (0.011 seconds).
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' started.
 Test Case '-[CrowdographyTests.StatementTests testOnlyKnownFields]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
@@ -139,183 +139,180 @@ Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExa
 Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.005 seconds).
 Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
 Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.001 seconds).
-	 Executed 9 tests, with 0 failures (0 unexpected) in 3.302 (3.307) seconds
+	 Executed 9 tests, with 0 failures (0 unexpected) in 3.164 (3.172) seconds
 Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.002 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
 Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
 Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.000 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
 Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
 Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
-Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.016 seconds).
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.020 (0.051) seconds
-	 Executed 70 tests, with 0 failures (0 unexpected) in 3.561 (4.530) seconds
-	 Executed 70 tests, with 0 failures (0 unexpected) in 3.561 (4.531) seconds
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.038) seconds
+	 Executed 70 tests, with 0 failures (0 unexpected) in 4.124 (7.150) seconds
+	 Executed 70 tests, with 0 failures (0 unexpected) in 4.124 (7.151) seconds
 Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' started.
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:44: error: -[CrowdographyUITests.HomeButtonsUITests testJoinOpens] : XCTAssertTrue failed - JOIN: nothing happened
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' failed (154.538 seconds).
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' passed (41.076 seconds).
 Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' started.
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:32: error: -[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile] : XCTAssertTrue failed - PROFILE BUTTON: nothing happened
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' failed (52.592 seconds).
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' passed (18.076 seconds).
 Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' started.
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:38: error: -[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens] : XCTAssertTrue failed - START A CROWD: nothing happened
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' failed (18.527 seconds).
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.662) seconds
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.664) seconds
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.670) seconds
-** TEST FAILED **
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' passed (14.581 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.738) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.739) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.741) seconds
+** TEST SUCCEEDED **
 ---
-    t =   111.15s "Allow “Crowdography” to use your location?" Alert from Application 'com.apple.springboard'
-    t =   111.15s     Invoking UI interruption monitors for "Allow “Crowdography” to use your location?" Alert from Application 'com.apple.springboard'
-    t =   111.15s         Find the "Allow “Crowdography” to use your location?" Alert
-    t =   111.25s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
-    t =   111.35s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
-    t =   111.42s         Checking existence of `"Don’t Allow" Button`
-    t =   111.50s Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
-    t =   111.50s         Tap "Don’t Allow" Button
-    t =   111.50s             Wait for com.apple.springboard to idle
-    t =   111.50s             Find the "Don’t Allow" Button
-    t =   111.55s             Check for interrupting elements affecting "Don’t Allow" Button
-    t =   111.66s             Synthesize event
-    t =   113.30s             Wait for com.apple.springboard to idle
-    t =   113.86s         Waiting 1.0s for Alert to not exist
-    t =   114.86s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
-    t =   114.87s                 Checking existence of `Alert`
-    t =   114.91s             Checking existence of `Alert`
-    t =   114.95s         Verifying handling...
-    t =   115.10s Confirmed successful handling of interrupting element
-    t =   115.10s     Synthesize event
-    t =   115.45s     Wait for com.crowdography.app to idle
-    t =   115.61s Waiting 5.0s for "Join with a code" NavigationBar to exist
-    t =   116.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Join with a code" NavigationBar`
-    t =   116.65s         Checking existence of `"Join with a code" NavigationBar`
-    t =   118.69s         Capturing element debug description
-    t =   119.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Join with a code" NavigationBar`
-    t =   119.64s         Checking existence of `"Join with a code" NavigationBar`
-    t =   120.91s         Capturing element debug description
-    t =   120.92s     Checking existence of `"Join with a code" NavigationBar`
-    t =   131.61s Collecting debug information to assist test failure triage
-    t =   131.61s     Requesting snapshot of accessibility hierarchy for app with pid 7131
-    t =   131.84s Checking existence of `"Invite" Button`
-    t =   137.39s Checking existence of `"Start a crowd" NavigationBar`
-    t =   142.85s Checking existence of `"Join with a code" NavigationBar`
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:44: error: -[CrowdographyUITests.HomeButtonsUITests testJoinOpens] : XCTAssertTrue failed - JOIN: nothing happened
-    t =   144.67s Tear Down
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' failed (154.538 seconds).
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' started.
+Test Case '-[CrowdographyTests.StatementTests testRequestSigningText]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' started.
+Test Case '-[CrowdographyTests.StatementTests testSignaturesAreDerP256OverTheExactBytes]' passed (0.005 seconds).
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' started.
+Test Case '-[CrowdographyTests.StatementTests testTimesLookLikeTheServerWants]' passed (0.001 seconds).
+Test Suite 'StatementTests' passed at 2026-12-02 02:26:16.202.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 3.164 (3.172) seconds
+Test Suite 'ViewingCopyTests' started at 2026-12-02 02:26:16.203.
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testCellsSitInATenBySixGrid]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFillsFourScreensWithWhatIsRunning]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testFindsTheFrameForEachSecond]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testNeverShowsOneAngleTwice]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testReadsTheCopies]' passed (0.001 seconds).
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' started.
+Test Case '-[CrowdographyTests.ViewingCopyTests testWithoutCopiesTheOriginalIsUsed]' passed (0.001 seconds).
+Test Suite 'ViewingCopyTests' passed at 2026-12-02 02:26:16.240.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.038) seconds
+Test Suite 'CrowdographyTests.xctest' passed at 2026-12-02 02:26:16.240.
+	 Executed 70 tests, with 0 failures (0 unexpected) in 4.124 (7.150) seconds
+Test Suite 'All tests' passed at 2026-12-02 02:26:16.241.
+	 Executed 70 tests, with 0 failures (0 unexpected) in 4.124 (7.151) seconds
+2026-12-02 02:26:26.083386+0000 CrowdographyUITests-Runner[5102:22002] [Default] Running tests...
+2026-12-02 02:26:26.199820+0000 CrowdographyUITests-Runner[5102:22054] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-02 02:26:26.251552+0000 CrowdographyUITests-Runner[5102:22054] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[5102]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106ee4310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E254a/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106fd0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-02 02:26:43.330.
+Test Suite 'CrowdographyUITests.xctest' started at 2026-12-02 02:26:43.332.
+Test Suite 'HomeButtonsUITests' started at 2026-12-02 02:26:43.332.
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' started.
+    t =     0.00s Start Test at 2026-12-02 02:26:43.334
+    t =     1.57s Set Up
+    t =     1.60s Open com.crowdography.app
+    t =     1.60s     Launch com.crowdography.app
+2026-12-02 02:26:52.854 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-02 02:26:52.855 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    12.81s         Setting up automation session
+    t =    15.45s         Wait for com.crowdography.app to idle
+    t =    19.52s Waiting 15.0s for "Your profile" Button to exist
+    t =    20.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Your profile" Button`
+    t =    20.59s         Checking existence of `"Your profile" Button`
+    t =    22.84s Checking `Expect predicate `exists == 0` for object "Checking this phone is genuine…" StaticText`
+    t =    22.84s     Checking existence of `"Checking this phone is genuine…" StaticText`
+    t =    24.99s Tap "Join with code" Button
+    t =    24.99s     Wait for com.crowdography.app to idle
+    t =    24.99s     Find the "Join with code" Button
+    t =    25.14s     Check for interrupting elements affecting "Join with code" Button
+    t =    25.34s         Wait for com.apple.springboard to idle
+    t =    25.68s     Found 1 interrupting element:
+    t =    25.68s         Find the "Allow “Crowdography” to use your location?" Alert
+    t =    25.72s "Allow “Crowdography” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    25.72s     Invoking UI interruption monitors for "Allow “Crowdography” to use your location?" Alert from Application 'com.apple.springboard'
+    t =    25.72s         Find the "Allow “Crowdography” to use your location?" Alert
+    t =    25.76s         Checking existence of `Button (Elements matching predicate 'userTestingAttributes CONTAINS "cancel-button"')`
+    t =    25.81s         Get all elements bound by accessibility element for: Elements matching predicate 'userTestingAttributes CONTAINS "default-button"'
+    t =    25.88s         Checking existence of `"Don’t Allow" Button`
+    t =    25.95s Default interruption handler attempting to dismiss alert by tapping "Don’t Allow" Button.
+    t =    25.95s         Tap "Don’t Allow" Button
+    t =    25.95s             Wait for com.apple.springboard to idle
+    t =    25.96s             Find the "Don’t Allow" Button
+    t =    26.02s             Check for interrupting elements affecting "Don’t Allow" Button
+    t =    26.24s             Synthesize event
+    t =    26.74s             Wait for com.apple.springboard to idle
+    t =    27.29s         Waiting 1.0s for Alert to not exist
+    t =    28.30s             Checking `Expect predicate `existsNoRetry == 0` for object Alert`
+    t =    28.31s                 Checking existence of `Alert`
+    t =    28.37s             Checking existence of `Alert`
+    t =    28.42s         Verifying handling...
+    t =    28.50s Confirmed successful handling of interrupting element
+    t =    28.50s     Synthesize event
+    t =    28.84s     Wait for com.crowdography.app to idle
+    t =    29.23s Waiting 5.0s for "Join with a code" NavigationBar to exist
+    t =    30.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Join with a code" NavigationBar`
+    t =    30.31s         Checking existence of `"Join with a code" NavigationBar`
+    t =    30.56s Tear Down
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testJoinOpens]' passed (41.076 seconds).
 Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' started.
-    t =     0.00s Start Test at 2026-12-02 02:17:14.766
-    t =     0.12s Set Up
-    t =     0.12s Open com.crowdography.app
-    t =     0.12s     Launch com.crowdography.app
-    t =     0.12s         Terminate com.crowdography.app:7131
-2026-12-02 02:17:18.270 xcodebuild[1447:7988] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2026-12-02 02:17:18.270 xcodebuild[1447:7988] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     5.39s         Setting up automation session
-    t =     7.50s         Wait for com.crowdography.app to idle
-    t =    41.85s Waiting 15.0s for "Your profile" Button to exist
-    t =    42.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Your profile" Button`
-    t =    42.94s         Checking existence of `"Your profile" Button`
-    t =    44.16s Checking `Expect predicate `exists == 0` for object "Checking this phone is genuine…" StaticText`
-    t =    44.16s     Checking existence of `"Checking this phone is genuine…" StaticText`
-    t =    46.20s Tap "Your profile" Button
-    t =    46.20s     Wait for com.crowdography.app to idle
-    t =    46.20s     Find the "Your profile" Button
-    t =    46.29s     Check for interrupting elements affecting "Your profile" Button
-    t =    46.44s     Synthesize event
-    t =    46.80s     Wait for com.crowdography.app to idle
-    t =    46.80s Waiting 5.0s for "Profile" NavigationBar to exist
-    t =    47.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
-    t =    47.87s         Checking existence of `"Profile" NavigationBar`
-    t =    47.94s         Capturing element debug description
-    t =    48.80s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
-    t =    48.81s         Checking existence of `"Profile" NavigationBar`
-    t =    48.89s         Capturing element debug description
-    t =    49.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
-    t =    49.83s         Checking existence of `"Profile" NavigationBar`
-    t =    49.87s         Capturing element debug description
-    t =    50.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
-    t =    50.83s         Checking existence of `"Profile" NavigationBar`
-    t =    51.03s         Capturing element debug description
-    t =    51.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
-    t =    51.81s         Checking existence of `"Profile" NavigationBar`
-    t =    51.92s         Capturing element debug description
-    t =    51.92s     Checking existence of `"Profile" NavigationBar`
-    t =    52.00s Collecting debug information to assist test failure triage
-    t =    52.00s     Requesting snapshot of accessibility hierarchy for app with pid 7968
-    t =    52.06s Checking existence of `"Invite" Button`
-    t =    52.11s Checking existence of `"Start a crowd" NavigationBar`
-    t =    52.15s Checking existence of `"Join with a code" NavigationBar`
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:32: error: -[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile] : XCTAssertTrue failed - PROFILE BUTTON: nothing happened
-    t =    52.18s Tear Down
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' failed (52.592 seconds).
+    t =     0.00s Start Test at 2026-12-02 02:27:24.414
+    t =     0.09s Set Up
+    t =     0.09s Open com.crowdography.app
+    t =     0.09s     Launch com.crowdography.app
+    t =     0.09s         Terminate com.crowdography.app:5582
+2026-12-02 02:27:25.682 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-02 02:27:25.682 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     2.91s         Setting up automation session
+    t =     4.39s         Wait for com.crowdography.app to idle
+    t =     7.27s Waiting 15.0s for "Your profile" Button to exist
+    t =     8.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Your profile" Button`
+    t =     8.32s         Checking existence of `"Your profile" Button`
+    t =     9.45s Checking `Expect predicate `exists == 0` for object "Checking this phone is genuine…" StaticText`
+    t =     9.45s     Checking existence of `"Checking this phone is genuine…" StaticText`
+    t =    11.49s Tap "Your profile" Button
+    t =    11.49s     Wait for com.crowdography.app to idle
+    t =    11.50s     Find the "Your profile" Button
+    t =    11.53s     Check for interrupting elements affecting "Your profile" Button
+    t =    11.58s     Synthesize event
+    t =    11.89s     Wait for com.crowdography.app to idle
+    t =    12.27s Waiting 5.0s for "Profile" NavigationBar to exist
+    t =    13.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Profile" NavigationBar`
+    t =    13.27s         Checking existence of `"Profile" NavigationBar`
+    t =    13.41s Tear Down
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testProfileButtonOpensProfile]' passed (18.076 seconds).
 Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' started.
-    t =     0.00s Start Test at 2026-12-02 02:18:07.358
-    t =     0.07s Set Up
-    t =     0.07s Open com.crowdography.app
-    t =     0.07s     Launch com.crowdography.app
-    t =     0.07s         Terminate com.crowdography.app:7968
-2026-12-02 02:18:08.500 xcodebuild[1447:7988] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
-2026-12-02 02:18:08.501 xcodebuild[1447:7988] [MT] IDELaunchParametersSnapshot: no debugger version
-    t =     2.13s         Setting up automation session
-    t =     4.78s         Wait for com.crowdography.app to idle
-    t =     7.86s Waiting 15.0s for "Your profile" Button to exist
-    t =     8.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Your profile" Button`
-    t =     8.87s         Checking existence of `"Your profile" Button`
-    t =    10.07s Checking `Expect predicate `exists == 0` for object "Checking this phone is genuine…" StaticText`
-    t =    10.07s     Checking existence of `"Checking this phone is genuine…" StaticText`
-    t =    12.11s Tap "Start a crowd" Button
-    t =    12.11s     Wait for com.crowdography.app to idle
-    t =    12.12s     Find the "Start a crowd" Button
-    t =    12.15s     Check for interrupting elements affecting "Start a crowd" Button
-    t =    12.20s     Synthesize event
-    t =    12.51s     Wait for com.crowdography.app to idle
-    t =    13.03s Waiting 5.0s for "Start a crowd" NavigationBar to exist
-    t =    14.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
-    t =    14.09s         Checking existence of `"Start a crowd" NavigationBar`
-    t =    14.13s         Capturing element debug description
-    t =    15.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
-    t =    15.07s         Checking existence of `"Start a crowd" NavigationBar`
-    t =    15.09s         Capturing element debug description
-    t =    16.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
-    t =    16.04s         Checking existence of `"Start a crowd" NavigationBar`
-    t =    16.06s         Capturing element debug description
-    t =    17.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
-    t =    17.12s         Checking existence of `"Start a crowd" NavigationBar`
-    t =    17.15s         Capturing element debug description
-    t =    18.04s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
-    t =    18.04s         Checking existence of `"Start a crowd" NavigationBar`
-    t =    18.07s         Capturing element debug description
-    t =    18.07s     Checking existence of `"Start a crowd" NavigationBar`
-    t =    18.09s Collecting debug information to assist test failure triage
-    t =    18.09s     Requesting snapshot of accessibility hierarchy for app with pid 8630
-    t =    18.12s Checking existence of `"Invite" Button`
-    t =    18.14s Checking existence of `"Start a crowd" NavigationBar`
-    t =    18.16s Checking existence of `"Join with a code" NavigationBar`
-/Users/runner/work/crowdography-app/crowdography-app/ios/CrowdographyUITests/HomeButtonsUITests.swift:38: error: -[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens] : XCTAssertTrue failed - START A CROWD: nothing happened
-    t =    18.18s Tear Down
-Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' failed (18.527 seconds).
-Test Suite 'HomeButtonsUITests' failed at 2026-12-02 02:18:25.885.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.662) seconds
-Test Suite 'CrowdographyUITests.xctest' failed at 2026-12-02 02:18:25.887.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.664) seconds
-Test Suite 'All tests' failed at 2026-12-02 02:18:25.892.
-	 Executed 3 tests, with 3 failures (0 unexpected) in 225.657 (225.670) seconds
-2026-12-02 02:19:15.038 xcodebuild[1447:7988] [MT] IDETestOperationsObserverDebug: 523.728 elapsed -- Testing started completed.
-2026-12-02 02:19:15.039 xcodebuild[1447:7988] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-12-02 02:19:15.039 xcodebuild[1447:7988] [MT] IDETestOperationsObserverDebug: 523.728 sec, +523.728 sec -- end
+    t =     0.00s Start Test at 2026-12-02 02:27:42.489
+    t =     0.04s Set Up
+    t =     0.04s Open com.crowdography.app
+    t =     0.04s     Launch com.crowdography.app
+    t =     0.04s         Terminate com.crowdography.app:6444
+2026-12-02 02:27:43.586 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-02 02:27:43.587 xcodebuild[1474:7784] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.56s         Setting up automation session
+    t =     3.39s         Wait for com.crowdography.app to idle
+    t =     5.94s Waiting 15.0s for "Your profile" Button to exist
+    t =     6.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Your profile" Button`
+    t =     6.99s         Checking existence of `"Your profile" Button`
+    t =     8.20s Checking `Expect predicate `exists == 0` for object "Checking this phone is genuine…" StaticText`
+    t =     8.20s     Checking existence of `"Checking this phone is genuine…" StaticText`
+    t =    10.25s Tap "Start a crowd" Button
+    t =    10.25s     Wait for com.crowdography.app to idle
+    t =    10.25s     Find the "Start a crowd" Button
+    t =    10.31s     Check for interrupting elements affecting "Start a crowd" Button
+    t =    10.36s     Synthesize event
+    t =    10.70s     Wait for com.crowdography.app to idle
+    t =    11.29s Waiting 5.0s for "Start a crowd" NavigationBar to exist
+    t =    12.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Start a crowd" NavigationBar`
+    t =    12.35s         Checking existence of `"Start a crowd" NavigationBar`
+    t =    12.57s Tear Down
+Test Case '-[CrowdographyUITests.HomeButtonsUITests testStartCrowdOpens]' passed (14.581 seconds).
+Test Suite 'HomeButtonsUITests' passed at 2026-12-02 02:27:57.070.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.738) seconds
+Test Suite 'CrowdographyUITests.xctest' passed at 2026-12-02 02:27:57.071.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.739) seconds
+Test Suite 'All tests' passed at 2026-12-02 02:27:57.071.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 73.733 (73.741) seconds
+2026-12-02 02:27:58.116 xcodebuild[1474:7784] [MT] IDETestOperationsObserverDebug: 341.306 elapsed -- Testing started completed.
+2026-12-02 02:27:58.116 xcodebuild[1474:7784] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-02 02:27:58.116 xcodebuild[1474:7784] [MT] IDETestOperationsObserverDebug: 341.306 sec, +341.306 sec -- end
 
 Test session results, code coverage, and logs:
-	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.02_02-09-19-+0000.xcresult
+	/Users/runner/Library/Developer/Xcode/DerivedData/Crowdography-daborqeneappjvbtbaxuncgrfmss/Logs/Test/Test-Crowdography-2026.12.02_02-21-31-+0000.xcresult
 
-Failing tests:
-	HomeButtonsUITests.testJoinOpens()
-	HomeButtonsUITests.testProfileButtonOpensProfile()
-	HomeButtonsUITests.testStartCrowdOpens()
-
-** TEST FAILED **
+** TEST SUCCEEDED **
 
 Testing started
