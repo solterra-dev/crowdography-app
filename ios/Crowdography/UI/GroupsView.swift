@@ -96,8 +96,12 @@ struct StartGroupSheet: View {
                         VStack(spacing: 12) {
                             Text("Share this code").font(.headline)
                             Text(s.code).font(.system(size: 40, weight: .bold, design: .monospaced)).textSelection(.enabled)
-                            ShareLink(item: "Join my Crowdography crowd \"\(s.name)\" with the code \(s.code)") { Label("Share code", systemImage: "square.and.arrow.up") }
-                                .buttonStyle(.borderedProminent)
+                            // Build 41 (Jeff 2026-12-01: "blue share icon on blue background? really?"): red button, white icon and words.
+                            ShareLink(item: "Join my Crowdography crowd \"\(s.name)\" with the code \(s.code)") {
+                                Label("Share code", systemImage: "square.and.arrow.up").font(.headline).foregroundStyle(.white)
+                                    .padding(.horizontal, 26).padding(.vertical, 12).background(Theme.red, in: Capsule())
+                            }
+                            .buttonStyle(.plain)
                             Text("Anything you film now goes into this crowd. You can see the code again on the crowd's page.")
                                 .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
                         }
@@ -121,7 +125,9 @@ struct StartGroupSheet: View {
             }
             .navigationTitle("Start a crowd")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .scrollContentBackground(.hidden).background(Theme.paper)   // build 41: the app's light look, not dark
         }
+        .tint(Theme.red).preferredColorScheme(.light)
     }
 
     private func start() {

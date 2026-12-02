@@ -25,6 +25,8 @@ struct JoinSheet: View {
             }
             .navigationTitle("Join with a code")
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .scrollContentBackground(.hidden).background(Theme.paper)   // build 41: matches Start a crowd
         }
+        .tint(Theme.red).preferredColorScheme(.light)
     }
 }

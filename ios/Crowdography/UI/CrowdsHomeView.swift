@@ -143,18 +143,18 @@ struct CrowdsHomeView: View {
 
     private var tabBar: some View {
         HStack {
-            tab("Crowds", "calendar", on: true) { path = NavigationPath() }
-            tab("Capture", "camera", on: false) { showCamera = true }
+            tab("Crowds", on: true, icon: { CrowdMark(size: 26, selected: true) }) { path = NavigationPath() }   // build 41: crowd mark, not a calendar
+            tab("Capture", on: false, icon: { Image(systemName: "camera").font(.system(size: 22)) }) { showCamera = true }
         }
         .padding(.top, 10).padding(.bottom, 4)
         .frame(maxWidth: .infinity)
         .background(Rectangle().fill(Theme.paper).shadow(color: .black.opacity(0.08), radius: 6, y: -2).ignoresSafeArea(edges: .bottom))
     }
 
-    private func tab(_ label: String, _ icon: String, on: Bool, _ action: @escaping () -> Void) -> some View {
+    private func tab<Icon: View>(_ label: String, on: Bool, @ViewBuilder icon: () -> Icon, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 4) {
-                Image(systemName: icon).font(.system(size: 22))
+                icon().frame(height: 26)
                 Text(label).font(.caption.weight(.semibold))
             }
             .foregroundStyle(on ? Theme.red : Theme.tan)
