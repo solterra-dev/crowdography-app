@@ -28,7 +28,7 @@ struct UploadsView: View {
                     Text(ClipTitle.detail(startedAt: job.startedAt, endedAt: job.endedAt, zone: place?.zone, isPhoto: job.isPhoto,
                                           segmentNo: job.segmentNo, groupName: job.groupName))
                         .font(.caption).foregroundStyle(.secondary)
-                    if let p = job.lastProblem { Text(p).font(.caption).foregroundStyle(.orange) }
+                    if job.stage != .verified, let p = job.lastProblem { Text(p).font(.caption).foregroundStyle(.orange) }
                 }
                 .task(id: job.id) {
                     let k = TimeZoneBook.key(lat: job.lat, lng: job.lng)

@@ -22,7 +22,7 @@ final class HomeButtonsUITests: XCTestCase {
         if app.buttons["Invite"].exists { return "the tap opened a crowd's timeline instead" }
         if app.navigationBars["Start a crowd"].exists { return "the tap opened Start a crowd instead" }
         if app.navigationBars["Join with a code"].exists { return "the tap opened Join instead" }
-        return "nothing happened"
+        return "nothing happened. Screen now: " + String(app.debugDescription.prefix(2500))
     }
 
     func testProfileButtonOpensProfile() {

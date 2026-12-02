@@ -20,17 +20,24 @@ struct CrowdCover: View {
     @State private var frame: CGImage?
 
     var body: some View {
-        ZStack {
-            LinearGradient(colors: [Theme.night, Color(red: 0.3, green: 0.08, blue: 0.1)], startPoint: .topLeading, endPoint: .bottomTrailing)
-            if let photo {
-                AsyncImage(url: photo) { img in img.resizable().scaledToFill() } placeholder: { Color.clear }
-            } else if let frame {
-                Image(decorative: frame, scale: 1).resizable().scaledToFill()
-            } else {
-                Image(systemName: "video").font(.title).foregroundStyle(.white.opacity(0.35))
+        // Build 41 (Jeff 2026-12-01: "the upper right hand account button is not clickable"): a picture filling its box spills past
+        // the box. The spill was hidden from view but still caught taps above the card, so the buttons above it did nothing.
+        // Now the box is exactly its own size, and only the box takes taps.
+        Color.clear.overlay {
+            ZStack {
+                LinearGradient(colors: [Theme.night, Color(red: 0.3, green: 0.08, blue: 0.1)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                if let photo {
+                    AsyncImage(url: photo) { img in img.resizable().scaledToFill() } placeholder: { Color.clear }
+                } else if let frame {
+                    Image(decorative: frame, scale: 1).resizable().scaledToFill()
+                } else {
+                    Image(systemName: "video").font(.title).foregroundStyle(.white.opacity(0.35))
+                }
             }
+            .allowsHitTesting(false)
         }
         .clipped()
+        .contentShape(Rectangle())
         .task(id: key) {
             guard photo == nil, let strip else { return }
             let k = "cover-" + key
@@ -50,17 +57,21 @@ struct ClipThumb: View {
     var body: some View {
         let at = StripLayout.locate(startMs: clip.startMs, endMs: clip.endMs, at: clip.startMs + second * 1000)
         let key = clip.id + "-" + String(at.strip)
-        return ZStack {
-            Theme.night
-            if !clip.isVideo, let u = clip.viewURL {
-                AsyncImage(url: u) { img in img.resizable().scaledToFill() } placeholder: { ProgressView().tint(.white) }
-            } else if let frame {
-                Image(decorative: frame, scale: 1).resizable().scaledToFill()
-            } else {
-                Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.white.opacity(0.4))
+        return Color.clear.overlay {   // build 41: the picture's spill takes no taps (see CrowdCover)
+            ZStack {
+                Theme.night
+                if !clip.isVideo, let u = clip.viewURL {
+                    AsyncImage(url: u) { img in img.resizable().scaledToFill() } placeholder: { ProgressView().tint(.white) }
+                } else if let frame {
+                    Image(decorative: frame, scale: 1).resizable().scaledToFill()
+                } else {
+                    Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.white.opacity(0.4))
+                }
             }
+            .allowsHitTesting(false)
         }
         .clipped()
+        .contentShape(Rectangle())
         .task(id: key) {
             guard clip.isVideo, clip.stripURLs.indices.contains(at.strip) else { return }
             var sheet = StripStore.shared.cached(key)
@@ -89,8 +100,10 @@ struct ShapedClipThumb: View {
             if let image { Image(decorative: image, scale: 1).resizable().scaledToFill() }
             else { Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.white.opacity(0.4)) }
         }
+        .allowsHitTesting(false)   // build 41: the picture's spill takes no taps (see CrowdCover)
         .frame(width: height * aspect, height: height)
         .clipShape(RoundedRectangle(cornerRadius: 14))
+        .contentShape(RoundedRectangle(cornerRadius: 14))
         .overlay(alignment: .bottomLeading) {
             if clip.isVideo {
                 Text(clip.lengthLabel).font(.caption2.weight(.semibold).monospacedDigit()).foregroundStyle(.white)

@@ -87,6 +87,7 @@ struct CrowdsHomeView: View {
             .accessibilityLabel("Your profile")
         }
         .padding(.top, 6)
+        .zIndex(1)   // build 41: nothing lower on the page can sit over the profile button
     }
 
     private var actions: some View {

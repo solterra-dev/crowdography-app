@@ -56,8 +56,10 @@ struct StripFrame: View {
                 Image(systemName: clip.isVideo ? "video" : "photo").foregroundStyle(.secondary)
             }
         }
+        .allowsHitTesting(false)   // build 41: the picture's spill takes no taps (see CrowdCover)
         .frame(width: width, height: height ?? width * 9 / 16)
         .clipShape(RoundedRectangle(cornerRadius: height != nil ? 10 : 4))
+        .contentShape(RoundedRectangle(cornerRadius: height != nil ? 10 : 4))
         .task(id: key) {
             guard let url else { return }
             if let c = StripStore.shared.cached(key) { sheet = c; sheetKey = key; return }
