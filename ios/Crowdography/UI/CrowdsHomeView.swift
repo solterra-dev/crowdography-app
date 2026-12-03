@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Build 29 (Jeff 2026-12-01, Azel's design): after the splash screen, "Your crowds". The crowd happening now (or the most
 /// recent) is featured at the top, then every crowd, then your clips that are in no crowd ("Untagged clips"). Two tabs at
-/// the bottom: Crowds and Capture. No uploads tab: each clip shows its own state, and the uploads list is under your profile.
+/// the bottom: Crowds and Capture. No uploads screen (removed build 44): a status line on this page says what is still uploading or was refused.
 struct CrowdsHomeView: View {
     @EnvironmentObject private var model: AppModel
     @ObservedObject var library: FootageLibrary
@@ -14,7 +14,7 @@ struct CrowdsHomeView: View {
     @State private var places: [String: String] = [:]
     @State private var showCamera = false
     /// Build 30: one sheet at a time. Several separate sheets on one screen is why the profile button did nothing (Jeff 2026-12-01).
-    enum Sheet: String, Identifiable { case start, join, uploads, profile; var id: String { rawValue } }
+    enum Sheet: String, Identifiable { case start, join, profile; var id: String { rawValue } }
     @State private var sheet: Sheet?
     @State private var path = NavigationPath()
 
@@ -25,7 +25,7 @@ struct CrowdsHomeView: View {
                     header
                     Text("Your crowds").font(.system(size: 34, weight: .bold)).foregroundStyle(Theme.ink)
                     actions
-                    if queue.pendingCount > 0 { uploadingBar }
+                    if queue.pendingCount > 0 || queue.recentlyRefusedCount > 0 { uploadingBar }
                     if let problem { Text(problem).font(.footnote).foregroundStyle(.orange) }
                     if !loaded { ProgressView().frame(maxWidth: .infinity).padding(.top, 40) }
                     if let first = featured {
@@ -59,8 +59,7 @@ struct CrowdsHomeView: View {
             switch s {
             case .start: StartGroupSheet().environmentObject(model)
             case .join: JoinSheet().environmentObject(model)
-            case .uploads: UploadsView(queue: queue, author: model.authorName).environmentObject(model)
-            case .profile: ProfileSheet(openUploads: { sheet = nil; DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { sheet = .uploads } }).environmentObject(model)
+            case .profile: ProfileSheet().environmentObject(model)
             }
         }
     }
@@ -104,16 +103,22 @@ struct CrowdsHomeView: View {
         }
     }
 
+    /// Build 44 (Jeff 2026-12-02: remove the uploads screen): a plain status line, nothing to tap. Uploads retry on their own.
     private var uploadingBar: some View {
-        Button { sheet = .uploads } label: {
-            HStack(spacing: 10) {
-                ProgressView()
-                Text(queue.pendingCount == 1 ? "1 clip is uploading or being checked" : "\(queue.pendingCount) clips are uploading or being checked").font(.footnote)
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote)
+        VStack(alignment: .leading, spacing: 6) {
+            if queue.pendingCount > 0 {
+                HStack(spacing: 10) {
+                    ProgressView()
+                    Text(queue.pendingCount == 1 ? "1 clip is uploading or being checked" : "\(queue.pendingCount) clips are uploading or being checked").font(.footnote)
+                }
             }
-            .foregroundStyle(Theme.ink).padding(12).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+            if queue.recentlyRefusedCount > 0 {
+                Label(queue.recentlyRefusedCount == 1 ? "1 clip from this week could not be verified" : "\(queue.recentlyRefusedCount) clips from this week could not be verified",
+                      systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(Theme.red)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Theme.ink).padding(12).background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
     }
 
     /// Clips in no crowd. Jeff 2026-12-01: "any clips that are not assigned to an event are grouped into Untagged clips".
@@ -239,11 +244,10 @@ struct CrowdRow: View {
     }
 }
 
-/// Your profile (build 29): your name, the uploads from this phone, sharing with people filming nearby, and sign out.
+/// Your profile (build 29; uploads removed in build 44): your name, sharing with people filming nearby, and sign out.
 struct ProfileSheet: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
-    var openUploads: () -> Void
     @State private var sharing: Bool?
     @State private var editingName = false
     @State private var newName = ""
@@ -264,7 +268,6 @@ struct ProfileSheet: View {
                     }
                 }
                 Section {
-                    Button { openUploads() } label: { Label("Uploads from this phone", systemImage: "arrow.up.circle") }
                     Button { newName = model.authorName ?? ""; editingName = true } label: { Label("Change my name", systemImage: "pencil") }
                 }
                 Section {

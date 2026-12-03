@@ -8,7 +8,6 @@ struct HomeView: View {
     @ObservedObject var queue: UploadQueue
     @State private var showCamera = false
     @State private var showGroups = false
-    @State private var showUploads = false
     @State private var viewing: FootageItem?
     @State private var askSignOut = false
     @State private var signOutProblem: String?
@@ -29,7 +28,6 @@ struct HomeView: View {
         }
         .sheet(item: $viewing) { FootageViewer(item: $0, library: library) }
         .sheet(isPresented: $showGroups) { GroupsView().environmentObject(model) }
-        .sheet(isPresented: $showUploads) { UploadsView(queue: queue, author: model.authorName).environmentObject(model) }
         .confirmationDialog("Sign out of Crowdography on this phone?", isPresented: $askSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { Task { signOutProblem = await model.signOut() } }
             Button("Cancel", role: .cancel) {}
@@ -75,9 +73,6 @@ struct HomeView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        Section(model.authorName ?? "Account") {
-                            Button { showUploads = true } label: { Label("Uploads from this phone", systemImage: "arrow.up.circle") }
-                        }
                         Section {
                             Button(role: .destructive) { askSignOut = true } label: { Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right") }
                         }
@@ -117,17 +112,13 @@ struct HomeView: View {
     }
 
     private var uploadingBar: some View {
-        Button { showUploads = true } label: {
-            HStack(spacing: 10) {
-                ProgressView()
-                Text(queue.pendingCount == 1 ? "1 clip is still uploading or being checked" : "\(queue.pendingCount) clips are still uploading or being checked")
-                    .font(.footnote)
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote)
-            }
-            .padding(12).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10)).padding(.horizontal)
+        HStack(spacing: 10) {   // build 44: status only, the uploads screen is gone
+            ProgressView()
+            Text(queue.pendingCount == 1 ? "1 clip is still uploading or being checked" : "\(queue.pendingCount) clips are still uploading or being checked")
+                .font(.footnote)
+            Spacer()
         }
-        .buttonStyle(.plain)
+        .padding(12).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 10)).padding(.horizontal)
     }
 
     private var filmButton: some View {

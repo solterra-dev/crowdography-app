@@ -28,6 +28,9 @@ final class UploadQueue: ObservableObject {
     }
 
     var pendingCount: Int { jobs.filter { !$0.isDone }.count }
+    /// Clips from the last week the server refused to verify (build 44: shown on the home screen now that the uploads
+    /// screen is gone).
+    var recentlyRefusedCount: Int { jobs.filter { $0.stage == .rejected && $0.startedAt > Date().addingTimeInterval(-7 * 86400) }.count }
     /// Anything still to do: an upload, a check to hear back about, or copies to make and send.
     var hasWaitingWork: Bool { jobs.contains { !$0.isDone || $0.needsCopies } }
     /// Working right now (used to decide how long to keep background time).

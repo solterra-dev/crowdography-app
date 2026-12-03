@@ -5,7 +5,6 @@ struct CameraScreen: View {
     @ObservedObject var recorder: Recorder
     @ObservedObject var queue: UploadQueue
     @State private var showPicker = false
-    @State private var showUploads = false
     @State private var startProblem: String?
     /// Build 28 (Jeff 2026-12-01): where the camera is focusing. Nil means the middle of the picture. A tap moves it, and it
     /// stays there until the next tap; `held` when focus and exposure are held (press and hold).
@@ -54,7 +53,6 @@ struct CameraScreen: View {
         .onReceive(Timer.publish(every: 15, on: .main, in: .common).autoconnect()) { _ in model.checkGroupEnded() }
         .onChange(of: recorder.isRecording) { _, on in if !on { model.checkGroupEnded() } }
         .onAppear { model.checkGroupEnded() }
-        .sheet(isPresented: $showUploads) { UploadsView(queue: queue, author: model.authorName).environmentObject(model) }
     }
 
     private var topBar: some View {
@@ -76,11 +74,11 @@ struct CameraScreen: View {
                 }
             }
             Spacer(minLength: 6)
-            Button { showUploads = true } label: {
-                Label("\(queue.pendingCount)", systemImage: queue.pendingCount == 0 ? "checkmark.seal" : "arrow.up.circle")
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 12).padding(.vertical, 8).background(.ultraThinMaterial, in: Capsule())
-            }
+            // Build 44: shows how many clips are still uploading; nothing to tap now that the uploads screen is gone.
+            Label("\(queue.pendingCount)", systemImage: queue.pendingCount == 0 ? "checkmark.seal" : "arrow.up.circle")
+                .font(.subheadline.weight(.semibold))
+                .padding(.horizontal, 12).padding(.vertical, 8).background(.ultraThinMaterial, in: Capsule())
+                .accessibilityLabel(queue.pendingCount == 0 ? "All clips uploaded" : "\(queue.pendingCount) clips still uploading")
         }
     }
 
